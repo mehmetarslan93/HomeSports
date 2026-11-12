@@ -34,6 +34,16 @@ targets:
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
+  HomeSportsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - HomeSportsUITests
+    dependencies:
+      - target: HomeSports
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   HomeSports:
     build:
@@ -42,3 +52,11 @@ schemes:
     test:
       targets:
         - HomeSportsTests
+  Screenshots:
+    build:
+      targets:
+        HomeSports: all
+        HomeSportsUITests: [test]
+    test:
+      targets:
+        - HomeSportsUITests
