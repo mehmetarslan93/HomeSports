@@ -7,7 +7,10 @@ struct HistoryView: View {
         filter: #Predicate<WorkoutSession> { $0.finishedAt != nil },
         sort: \WorkoutSession.startedAt,
         order: .reverse
-    ) private var sessions: [WorkoutSession]
+    ) private var allSessions: [WorkoutSession]
+    @Query private var profiles: [UserProfile]
+
+    private var sessions: [WorkoutSession] { allSessions.owned(by: profiles.active) }
 
     var body: some View {
         NavigationStack {
@@ -37,6 +40,7 @@ struct HistoryView: View {
                 }
             }
             .navigationTitle(L("Geçmiş", "History"))
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { PersonMenuButton() } }
         }
     }
 }

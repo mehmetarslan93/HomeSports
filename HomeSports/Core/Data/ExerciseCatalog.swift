@@ -5,6 +5,15 @@ enum ExerciseCatalog {
 
     static func exercise(id: String) -> Exercise? { byID[id] }
 
+    /// Teknik ya da güç açısından yeni başlayana zor gelen hareketler. Yeni başlayan programında
+    /// yalnızca aynı kalıpta başka seçenek yoksa seçilir.
+    static let advancedIDs: Set<String> = [
+        "bb_back_squat", "bb_bench_press", "bb_overhead_press", "bb_row", "bb_rdl", "bb_curl",
+        "pull_up", "chin_up", "hanging_knee_raise", "pike_push_up", "decline_push_up", "diamond_push_up",
+        "db_bulgarian_split_squat", "bw_bulgarian_split_squat", "db_single_leg_rdl", "sliding_leg_curl",
+        "cable_crunch"
+    ]
+
     static func available(for equipment: Set<Equipment>) -> [Exercise] {
         all.filter { $0.equipment.isSubset(of: equipment) }
     }
@@ -18,7 +27,10 @@ enum ExerciseCatalog {
                  equipment: equipment, priority: priority, weightStep: step, baseSteps: steps, baseTips: tips)
     }
 
-    static let all: [Exercise] = [
+    /// Genel katalog + hamilelik kataloğu.
+    static let all: [Exercise] = general + PrenatalCatalog.exercises
+
+    static let general: [Exercise] = [
 
         // MARK: Yatay itiş
         ex("db_bench_press", "Dambıl Bench Press", .horizontalPush, .chest,

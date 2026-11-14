@@ -7,7 +7,10 @@ enum ExerciseTranslations {
         ExerciseTranslation(name: name, steps: steps, tips: tips)
     }
 
-    static let english: [String: ExerciseTranslation] = [
+    /// Hamilelik hareketlerinin çevirileri kendi kataloğunda Türkçesiyle yan yana durur.
+    static let english: [String: ExerciseTranslation] = general.merging(PrenatalCatalog.english) { base, _ in base }
+
+    private static let general: [String: ExerciseTranslation] = [
 
         // MARK: Horizontal push
         "db_bench_press": t("Dumbbell Bench Press",

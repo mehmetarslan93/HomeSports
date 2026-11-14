@@ -5,12 +5,13 @@ import SwiftData
 struct WorkoutSessionService {
     let context: ModelContext
 
-    func unfinishedSession() -> WorkoutSession? {
+    /// Kişinin yarım kalmış antrenmanı.
+    func unfinishedSession(owner: UUID?) -> WorkoutSession? {
         let descriptor = FetchDescriptor<WorkoutSession>(
             predicate: #Predicate { $0.finishedAt == nil },
             sortBy: [SortDescriptor(\.startedAt, order: .reverse)]
         )
-        return try? context.fetch(descriptor).first
+        return (try? context.fetch(descriptor))?.first { $0.ownerID == owner }
     }
 
     /// Program gününden yeni bir oturum oluşturur. Oturum hemen diske yazılır;
@@ -20,10 +21,12 @@ struct WorkoutSessionService {
             title: day.displayTitle, programUUID: day.program?.uuid, programDayOrder: day.order,
             templateKey: day.templateKey
         )
+        let owner = day.program?.ownerID
+        session.ownerID = owner
         context.insert(session)
 
         for planned in day.sortedExercises {
-            let previous = lastCompletedSets(of: planned.exerciseID)
+            let previous = lastCompletedSets(of: planned.exerciseID, owner: owner)
 
             let logged = LoggedExercise(
                 exerciseID: planned.exerciseID,
@@ -38,7 +41,9 @@ struct WorkoutSessionService {
 
             if !previous.isEmpty {
                 logged.previousSummary = summary(of: previous)
-                logged.suggestIncrease = previous.count >= planned.targetSets
+                // Hamilelikte amaç yükü artırmak değil, formu korumaktır: artış önerilmez.
+                logged.suggestIncrease = planned.exercise?.isPrenatal != true
+                    && previous.count >= planned.targetSets
                     && previous.allSatisfy { $0.reps >= planned.repsMax }
             }
 
@@ -59,14 +64,14 @@ struct WorkoutSessionService {
         return session
     }
 
-    /// Hareketin en son bitirilmiş antrenmandaki tamamlanmış setleri.
-    private func lastCompletedSets(of exerciseID: String) -> [LoggedSet] {
+    /// Hareketin, aynı kişinin en son bitirdiği antrenmandaki tamamlanmış setleri.
+    private func lastCompletedSets(of exerciseID: String, owner: UUID?) -> [LoggedSet] {
         let descriptor = FetchDescriptor<LoggedExercise>(
             predicate: #Predicate { $0.exerciseID == exerciseID }
         )
         let history = (try? context.fetch(descriptor)) ?? []
         let latest = history
-            .filter { $0.session?.finishedAt != nil && !$0.completedSets.isEmpty }
+            .filter { $0.session?.finishedAt != nil && $0.session?.ownerID == owner && !$0.completedSets.isEmpty }
             .max { ($0.session?.startedAt ?? .distantPast) < ($1.session?.startedAt ?? .distantPast) }
         return latest?.completedSets ?? []
     }

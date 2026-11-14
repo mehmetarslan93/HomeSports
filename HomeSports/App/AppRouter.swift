@@ -15,7 +15,7 @@ final class AppRouter {
     /// Yarım kalmış bir antrenman varsa onu açar, yoksa verilen gün için yenisini başlatır.
     func start(day: ProgramDay, in context: ModelContext) {
         let service = WorkoutSessionService(context: context)
-        activeSession = service.unfinishedSession() ?? service.start(day: day)
+        activeSession = service.unfinishedSession(owner: day.program?.ownerID) ?? service.start(day: day)
     }
 
     func resume(_ session: WorkoutSession) {

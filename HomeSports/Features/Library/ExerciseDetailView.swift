@@ -6,31 +6,19 @@ struct ExerciseDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                VStack(alignment: .leading, spacing: 12) {
-                    Label(L("Hareket Simülasyonu", "Movement Simulation"), systemImage: "figure.strengthtraining.functional")
-                        .font(.headline)
-                    FormSimulationView(exercise: exercise)
+                if let video = exercise.video {
+                    ExerciseVideoCard(video: video)
                 }
-                .card()
 
-                VStack(alignment: .leading, spacing: 10) {
-                    infoRow(L("Ana kas", "Primary muscle"), exercise.primaryMuscle.title)
-                    if !exercise.secondaryMuscles.isEmpty {
-                        infoRow(L("Yardımcı kaslar", "Secondary muscles"),
-                                exercise.secondaryMuscles.map(\.title).joined(separator: ", "))
-                    }
-                    infoRow(L("Ekipman", "Equipment"), exercise.equipment.summaryText())
-                }
-                .card()
+                muscleChips
 
-                VStack(alignment: .leading, spacing: 12) {
-                    Text(L("Nasıl yapılır?", "How to do it")).font(.headline)
+                VStack(alignment: .leading, spacing: 14) {
                     ForEach(Array(exercise.steps.enumerated()), id: \.offset) { index, step in
                         HStack(alignment: .top, spacing: 12) {
                             Text("\(index + 1)")
                                 .font(.subheadline.bold())
                                 .foregroundStyle(.white)
-                                .frame(width: 26, height: 26)
+                                .frame(width: 28, height: 28)
                                 .background(Theme.accentGradient, in: Circle())
                             Text(step)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -40,24 +28,17 @@ struct ExerciseDetailView: View {
                 .card()
 
                 VStack(alignment: .leading, spacing: 12) {
-                    Text(L("Dikkat et", "Watch out")).font(.headline)
                     ForEach(exercise.tips, id: \.self) { tip in
                         Label {
                             Text(tip).fixedSize(horizontal: false, vertical: true)
                         } icon: {
                             Image(systemName: "exclamationmark.triangle.fill")
-                                .foregroundStyle(.yellow)
+                                .foregroundStyle(.orange)
                         }
                     }
                 }
+                .font(.subheadline)
                 .card()
-
-                if let url = exercise.videoURL {
-                    Link(destination: url) {
-                        Label(L("Videolu anlatımı izle", "Watch a video tutorial"), systemImage: "play.rectangle.fill")
-                    }
-                    .buttonStyle(SecondaryButtonStyle(minHeight: 54))
-                }
             }
             .padding()
         }
@@ -66,12 +47,46 @@ struct ExerciseDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func infoRow(_ title: String, _ value: String) -> some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(title).foregroundStyle(.secondary)
-            Spacer(minLength: 12)
-            Text(value).multilineTextAlignment(.trailing)
+    /// Kaslar, ekipman ve (hamilelikte) trimesterler: yazı yerine simgeli etiketler.
+    private var muscleChips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                Chip(icon: exercise.primaryMuscle.symbol, text: exercise.primaryMuscle.title, prominent: true)
+                ForEach(exercise.secondaryMuscles) { muscle in
+                    Chip(icon: nil, text: muscle.title, prominent: false)
+                }
+                Chip(icon: exercise.equipment.isEmpty ? "figure.stand" : "dumbbell.fill",
+                     text: exercise.equipment.summaryText(separator: " + "), prominent: false)
+                if exercise.isPrenatal {
+                    Chip(icon: "heart.fill",
+                         text: exercise.trimesters.map(\.rawValue).sorted().map { "\($0)" }.joined(separator: "·") + ". trim.",
+                         prominent: false)
+                }
+            }
         }
-        .font(.subheadline)
+    }
+}
+
+private struct Chip: View {
+    let icon: String?
+    let text: String
+    let prominent: Bool
+
+    var body: some View {
+        HStack(spacing: 6) {
+            if let icon { Image(systemName: icon) }
+            Text(text)
+        }
+        .font(.subheadline.weight(prominent ? .semibold : .regular))
+        .foregroundStyle(prominent ? Color.white : Color.primary)
+        .padding(.horizontal, 12)
+        .frame(minHeight: 34)
+        .background {
+            if prominent {
+                Capsule().fill(Theme.accentGradient)
+            } else {
+                Capsule().fill(Theme.card)
+            }
+        }
     }
 }

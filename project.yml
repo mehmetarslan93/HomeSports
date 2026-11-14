@@ -17,9 +17,11 @@ targets:
       - HomeSports
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.homesports
+        PRODUCT_BUNDLE_IDENTIFIER: com.mehmetarslan.homesports
+        DEVELOPMENT_TEAM: 88747P2XYA
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: HomeSports
+        INFOPLIST_KEY_CFBundleDisplayName: Formda
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         TARGETED_DEVICE_FAMILY: "1"

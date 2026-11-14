@@ -16,6 +16,13 @@ struct Exercise: Identifiable, Hashable {
     let weightStep: Double
     let baseSteps: [String]
     let baseTips: [String]
+    /// Hareketin güvenle yapılabileceği trimesterler. Boş = genel katalog hareketi (hamilelik programına girmez).
+    var trimesters: Set<Trimester> = []
+    /// Çöp adam animasyonu harekete gerçekten benziyorsa true. Benzemiyorsa simülasyon gizlenir.
+    var showsSimulation = true
+
+    var isPrenatal: Bool { !trimesters.isEmpty }
+    var isAdvanced: Bool { ExerciseCatalog.advancedIDs.contains(id) }
 
     private var translation: ExerciseTranslation? {
         L10n.language == .en ? ExerciseTranslations.english[id] : nil

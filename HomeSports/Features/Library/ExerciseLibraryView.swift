@@ -5,9 +5,13 @@ struct ExerciseLibraryView: View {
     @Query private var profiles: [UserProfile]
     @State private var searchText = ""
     @State private var onlyMyEquipment = true
+    /// nil = profildeki program türünü izle.
+    @State private var prenatalOverride: Bool?
+
+    private var showPrenatal: Bool { prenatalOverride ?? (profiles.active?.mode == .prenatal) }
 
     private var availableEquipment: Set<Equipment> {
-        guard let profile = profiles.first else { return [] }
+        guard let profile = profiles.active else { return [] }
         return ProgramRequest(
             location: profile.location, equipment: profile.equipment,
             level: profile.level, daysPerWeek: profile.daysPerWeek, split: .fullBody
@@ -15,7 +19,9 @@ struct ExerciseLibraryView: View {
     }
 
     private var filtered: [Exercise] {
-        let base = onlyMyEquipment ? ExerciseCatalog.available(for: availableEquipment) : ExerciseCatalog.all
+        // Hamilelik hareketleri genel katalogla karışmaz: ya biri ya diğeri listelenir.
+        let base = (onlyMyEquipment ? ExerciseCatalog.available(for: availableEquipment) : ExerciseCatalog.all)
+            .filter { $0.isPrenatal == showPrenatal }
         guard !searchText.isEmpty else { return base }
         // İki dilde de aranabilsin: kullanıcı "şınav" da yazsa "push-up" da yazsa bulur.
         return base.filter {
@@ -30,8 +36,18 @@ struct ExerciseLibraryView: View {
 
         NavigationStack {
             List {
-                Toggle(L("Sadece ekipmanıma uygun olanlar", "Only what fits my equipment"), isOn: $onlyMyEquipment)
-                    .tint(Theme.accent)
+                Picker(L("Tür", "Type"), selection: Binding(get: { showPrenatal }, set: { prenatalOverride = $0 })) {
+                    Text(ProgramMode.standard.title).tag(false)
+                    Text(ProgramMode.prenatal.title).tag(true)
+                }
+                .pickerStyle(.segmented)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+
+                Toggle(isOn: $onlyMyEquipment) {
+                    Label(L("Ekipmanıma uygun", "Fits my equipment"), systemImage: "dumbbell.fill")
+                }
+                .tint(Theme.accent)
 
                 ForEach(MuscleGroup.allCases) { muscle in
                     let items = exercises.filter { $0.primaryMuscle == muscle }
@@ -41,11 +57,14 @@ struct ExerciseLibraryView: View {
                                 NavigationLink {
                                     ExerciseDetailView(exercise: exercise)
                                 } label: {
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(exercise.name)
-                                        Text(exercise.equipment.summaryText(separator: " · "))
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
+                                    HStack(spacing: 12) {
+                                        ExerciseThumbnail(exercise: exercise, width: 72)
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text(exercise.name)
+                                            Text(exercise.equipment.summaryText(separator: " · "))
+                                                .font(.caption)
+                                                .foregroundStyle(.secondary)
+                                        }
                                     }
                                 }
                             }

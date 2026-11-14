@@ -10,6 +10,17 @@ final class UserProfile {
     var levelRaw: String
     var daysPerWeek: Int
     var updatedAt: Date
+    /// `ProgramMode` ham değeri. Yeni sütunlar varsayılan değerli: SwiftData hafif migrasyonla uyumlu.
+    var modeRaw: String = "standard"
+    /// Tahmini doğum tarihi (yalnızca hamilelik modunda).
+    var dueDate: Date?
+    /// Kişinin adı (avatar ve karşılama).
+    var displayName: String = ""
+    /// Kişi kimliği. Program ve antrenmanlar `ownerID` ile buna bağlanır.
+    var uuid: UUID = UUID()
+    /// `PersonPalette` içindeki renk sırası.
+    var colorIndex: Int = 0
+    var createdAt: Date = Date.now
 
     init(location: TrainingLocation, equipment: Set<Equipment>, level: ExperienceLevel, daysPerWeek: Int) {
         self.locationRaw = location.rawValue
@@ -17,7 +28,11 @@ final class UserProfile {
         self.levelRaw = level.rawValue
         self.daysPerWeek = daysPerWeek
         self.updatedAt = .now
+        self.uuid = UUID()
+        self.createdAt = .now
     }
+
+    var initial: String { displayName.first.map { String($0).uppercased() } ?? "?" }
 
     var location: TrainingLocation {
         get { TrainingLocation(rawValue: locationRaw) ?? .home }
@@ -31,6 +46,10 @@ final class UserProfile {
         get { ExperienceLevel(rawValue: levelRaw) ?? .beginner }
         set { levelRaw = newValue.rawValue }
     }
+    var mode: ProgramMode {
+        get { ProgramMode(rawValue: modeRaw) ?? .standard }
+        set { modeRaw = newValue.rawValue }
+    }
 }
 
 // MARK: - Program (plan)
@@ -41,6 +60,11 @@ final class WorkoutProgram {
     var name: String
     var splitRaw: String
     var createdAt: Date
+    var modeRaw: String = "standard"
+    /// Programın sahibi (`UserProfile.uuid`).
+    var ownerID: UUID?
+    /// Programın üretildiği trimester (1–3); genel programda 0.
+    var trimesterRaw: Int = 0
     @Relationship(deleteRule: .cascade, inverse: \ProgramDay.program)
     var days: [ProgramDay] = []
 
@@ -53,7 +77,11 @@ final class WorkoutProgram {
 
     var split: SplitType { SplitType(rawValue: splitRaw) ?? .fullBody }
     /// Seçili dilde program adı (kayıtlı `name` yalnızca oluşturulduğu andaki dildedir).
-    var displayName: String { split.programName(dayCount: days.count) }
+    var displayName: String {
+        mode.programName(split: split, trimester: trimester ?? .second, dayCount: days.count)
+    }
+    var mode: ProgramMode { ProgramMode(rawValue: modeRaw) ?? .standard }
+    var trimester: Trimester? { Trimester(rawValue: trimesterRaw) }
     var sortedDays: [ProgramDay] { days.sorted { $0.order < $1.order } }
 }
 
@@ -114,6 +142,8 @@ final class WorkoutSession {
     var programUUID: UUID?
     var programDayOrder: Int?
     var templateKey: String = ""
+    /// Antrenmanı yapan kişi (`UserProfile.uuid`).
+    var ownerID: UUID?
     @Relationship(deleteRule: .cascade, inverse: \LoggedExercise.session)
     var exercises: [LoggedExercise] = []
 

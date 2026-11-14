@@ -6,6 +6,7 @@ struct ActiveWorkoutView: View {
     @Environment(AppRouter.self) private var router
     @State private var viewModel: ActiveWorkoutViewModel
     @State private var showFinishDialog = false
+    @State private var showExitDialog = false
     @State private var detailExercise: Exercise?
 
     init(session: WorkoutSession, context: ModelContext) {
@@ -28,11 +29,12 @@ struct ActiveWorkoutView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
-                        router.activeSession = nil   // küçült: oturum açık kalır, ana sayfadan devam edilir
+                        showExitDialog = true
                     } label: {
-                        Image(systemName: "chevron.down")
+                        Label(L("Çık", "Exit"), systemImage: "xmark")
+                            .labelStyle(.titleAndIcon)
                     }
-                    .accessibilityLabel(L("Küçült", "Minimize"))
+                    .fontWeight(.semibold)
                 }
                 ToolbarItem(placement: .principal) {
                     Text(viewModel.session.startedAt, style: .timer)
@@ -43,6 +45,18 @@ struct ActiveWorkoutView: View {
                     Button(L("Bitir", "Finish")) { showFinishDialog = true }
                         .fontWeight(.bold)
                 }
+            }
+            .confirmationDialog(L("Antrenmandan çık", "Leave workout"), isPresented: $showExitDialog, titleVisibility: .visible) {
+                // Küçült: oturum açık kalır, ana sayfadaki "Devam Et" ile dönülür.
+                Button(L("Sonra devam et", "Continue later")) { router.activeSession = nil }
+                if viewModel.session.completedSetCount > 0 {
+                    Button(L("Kaydet ve bitir", "Save and finish")) { finish() }
+                }
+                Button(L("Sil ve çık", "Delete and exit"), role: .destructive) { router.discard(viewModel.session) }
+                Button(L("Antrenmana dön", "Back to workout"), role: .cancel) {}
+            } message: {
+                Text(L("Antrenman kaydedilmeden çıkarsan ana sayfadan devam edebilirsin.",
+                       "If you leave without saving, you can resume it from the home screen."))
             }
             .confirmationDialog(L("Antrenmanı bitir?", "Finish workout?"), isPresented: $showFinishDialog, titleVisibility: .visible) {
                 Button(L("Kaydet ve Bitir", "Save and Finish")) { finish() }
@@ -132,14 +146,30 @@ struct ActiveWorkoutView: View {
                         .foregroundStyle(Theme.success)
                 }
 
+                if exercise.exercise?.isPrenatal == true {
+                    Label(L("Konuşabileceğin tempo", "A pace you can talk at"), systemImage: "heart.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.accentSecondary)
+                }
+
                 if let catalogExercise = exercise.exercise {
                     Button {
                         detailExercise = catalogExercise
                     } label: {
-                        Label(L("Nasıl yapılır? · Simülasyon", "How to · Simulation"),
-                              systemImage: "figure.strengthtraining.functional")
+                        HStack(spacing: 12) {
+                            ExerciseThumbnail(exercise: catalogExercise, width: 96, showsPlay: true)
+                            Text(L("Nasıl yapılır?", "How to do it"))
+                                .font(.headline)
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.right")
+                                .font(.subheadline.bold())
+                                .foregroundStyle(.secondary)
+                        }
+                        .padding(8)
+                        .background(Theme.inset, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .contentShape(Rectangle())
                     }
-                    .buttonStyle(SecondaryButtonStyle(minHeight: 46))
+                    .buttonStyle(PressableStyle())
                 }
             }
             .card()
@@ -194,12 +224,15 @@ struct ActiveWorkoutView: View {
             }
 
             if let set = viewModel.selectedSet {
+                // Vücut ağırlığı hareketlerinde KG satırı gösterilmez.
+                if viewModel.currentExercise?.exercise?.isExternallyLoaded ?? true {
                 BigStepper(
                     title: "KG",
                     value: set.weight.kgText,
                     onMinus: { viewModel.adjustWeight(by: -viewModel.weightStep) },
                     onPlus: { viewModel.adjustWeight(by: viewModel.weightStep) }
                 )
+                }
                 BigStepper(
                     title: L("TEKRAR", "REPS"),
                     value: "\(set.reps)",

@@ -2,19 +2,21 @@ import SwiftUI
 import SwiftData
 
 struct RootView: View {
+    @Environment(\.modelContext) private var context
     @Query private var programs: [WorkoutProgram]
 
     var body: some View {
         Group {
             if programs.isEmpty {
                 NavigationStack {
-                    ProgramBuilderView(isOnboarding: true)
+                    ProgramBuilderView(purpose: .firstPerson)
                 }
             } else {
                 MainTabView()
             }
         }
         .environment(\.locale, L10n.locale)
+        .task { PeopleMigration.run(in: context) }
     }
 }
 

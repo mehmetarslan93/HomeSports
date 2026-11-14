@@ -22,16 +22,19 @@ Kişisel kullanım için (App Store'a çıkmayacak) bir **ev/spor salonu antrenm
 
 | Özellik | Nerede |
 |---|---|
-| Onboarding / program oluşturucu (konum, ekipman, seviye, gün sayısı, bölünme) | `Features/ProgramBuilder` |
+| **Kişiler**: her kişinin kendi programı, geçmişi ve ağırlıkları; ana sayfada avatarlarla geçiş, uzun basınca düzenle/sil | `Core/Services/People.swift`, `Features/Dashboard` (`PeopleBar`) |
+| Adım adım program oluşturucu (isim, tür, hafta, konum, ekipman, deneyim, gün, onay, özet; bölünme otomatik) | `Features/ProgramBuilder` |
+| **Hareket videoları**: her hareket için uygulama içinde oynayan YouTube videosu ve listelerde küçük resim | `Features/Video`, `Core/Data/ExerciseVideos.swift` (ÜRETİLMİŞ) |
 | Dinamik program üretimi (Full Body / Upper-Lower / PPL, ekipmana göre) | `Core/Services/ProgramGenerator.swift` |
 | Ana sayfa (sıradaki antrenman, hafta özeti, hafta serisi) | `Features/Dashboard` |
 | Antrenman takibi (büyük +/- butonlar, set tamamla, dinlenme sayacı, haptik, ekran kapanmaz) | `Features/Workout` |
 | Egzersiz kütüphanesi: 59 hareket, adım adım talimat, ipuçları, YouTube arama bağlantısı | `Features/Library`, `Core/Data` |
-| **Hareket simülasyonu**: tempolu çöp adam animasyonu, nefes ipucu, 30 animasyon | `Core/Simulation`, `Features/Simulation` |
+| Hareket simülasyonu (çöp adam): **arayüzden kaldırıldı**, yerini videolar aldı; kod ve testleri duruyor | `Core/Simulation`, `Features/Simulation` |
 | **İlerleme sekmesi**: haftalık hacim, kas dengesi, rekorlar, otomatik 1TM (Epley) | `Features/Insights`, `Core/Services/ProgressAnalytics.swift` |
 | **İlerleme simülatörü**: double progression'ı 4–52 hafta ileri sarar, ekipman sınırında tıkanma haftasını söyler | `Core/Services/ProgressionSimulator.swift` |
 | Geçmiş (antrenman listesi ve detay, silme) | `Features/History` |
 | Ayarlar / dil seçimi | `Features/Settings` |
+| **Hamilelik programı**: trimestere göre güvenli hareketler, pilates topu desteği, gebelik haftası kartı, güvenlik rehberi | `Core/Data/PrenatalCatalog.swift`, `Features/Prenatal`, `ProgramGenerator.generatePrenatal` |
 
 ## 3. Klasör yapısı
 
@@ -50,7 +53,7 @@ HomeSports/
 │  │  └─ Simulation/            # SimulationKind + SimulationData.generated.swift (ÜRETİLMİŞ DOSYA)
 │  └─ Features/                 # Dashboard, History, Insights, Library, Program,
 │                               # ProgramBuilder, Settings, Simulation, Workout
-├─ HomeSportsTests/             # 27 birim testi
+├─ HomeSportsTests/             # 47 birim testi
 ├─ HomeSportsUITests/           # ScreenshotTests: tüm akışı gezip PNG üretir
 ├─ tools/gen_simulations.py     # Simülasyon pozlarının TEK KAYNAĞI
 └─ .github/workflows/           # build.yml (IPA), screenshots.yml (ekran görüntüleri)
@@ -63,7 +66,7 @@ Gereksinimler: Xcode 16+ (iOS 17+ SDK), Homebrew, USB kablo, bir Apple ID.
 ```bash
 git clone https://github.com/mehmetarslan93/HomeSports.git
 cd HomeSports
-brew install xcodegen
+brew install xcodegen        # Homebrew yoksa: github.com/yonaskolb/XcodeGen/releases → xcodegen.zip içindeki bin/xcodegen
 xcodegen generate            # HomeSports.xcodeproj üretir
 open HomeSports.xcodeproj
 ```
@@ -131,6 +134,15 @@ Mac'in olduğu için bu yol artık gereksiz; Xcode ile doğrudan kurulum (bölü
 - **Simülasyonlar:** Pozlar **`tools/gen_simulations.py`** içinde tanımlıdır; `Core/Simulation/SimulationData.generated.swift` bu betikle üretilir. Elle düzenleme; betiği değiştirip `python tools/gen_simulations.py` çalıştır. `--preview out.png` tüm pozları tek görsele çizer (Pillow gerekir). Hangi hareketin hangi animasyonu kullandığı `Exercise.simulationKind` içindedir (`Core/Simulation/SimulationKind.swift`); bazı makine/kablo hareketleri en yakın serbest ağırlık animasyonunu kullanır.
 - **Antrenman akışı:** `AppRouter.activeSession` ile tam ekran açılır; oturum başlar başlamaz diske yazılır. Ekran görüntüsü/antrenman bitirme mantığı `ActiveWorkoutViewModel`'dedir. Önceki antrenman performansı ön-doldurulur; tüm setler üst tekrar sınırına çıktıysa "ağırlığı artır" önerisi çıkar (double progression).
 - **Analizler:** `ProgressAnalytics` ve `ProgressionSimulator` SwiftData'dan bağımsız saf kodlardır; testleri `HomeSportsTests/FeatureTests.swift`.
+- **Hamilelik modu:** Program oluşturucunun ilk sorusu program türüdür (`ProgramMode`: `standard` / `prenatal`). Hamilelikte hafta (tamamlanmış), konum, ekipman (`Equipment.prenatalHomeSelectable`: pilates topu, lastik, dambıl, ayarlanabilir sehpa), spor geçmişi ve gün sayısı (2–5) sorulur; "doktorum onay verdi" işaretlenmeden program oluşturulamaz.
+  - Hareketler ayrı katalogdadır (`PrenatalCatalog`, 42 hareket, `pn_` önekli, TR+EN yan yana). Her hareketin `trimesters` kümesi vardır; boş küme = genel hareket. Genel üretici hamilelik hareketlerini, hamilelik üreticisi genel hareketleri asla seçmez.
+  - Kurallar: ilk trimesterden sonra sırtüstü hareket yok, yüzüstü/crunch/plank/zıplama yok, dengeli ve yüklü hareketler 3. trimesterde çıkar, 3. trimesterde ve yeni başlayanlarda set sayısı düşer. Günler Güç A → Güç B → Hareketlilik diye döner; her gün pelvik taban ile biter. "Ağırlığı artır" önerisi hamilelik hareketlerinde kapalıdır.
+  - Profilde tahmini doğum tarihi saklanır (`UserProfile.dueDate`); hafta `PregnancyCalendar` ile her gün yeniden hesaplanır. Program `WorkoutProgram.trimesterRaw` ile üretildiği trimesteri bilir; trimester değişince ana sayfadaki kart "programı güncelle" der.
+  - Yeni kalıplar (`mobility`, `pelvicFloor`, `breathing`) ve çoğu hamilelik hareketi için animasyon yoktur (`Exercise.showsSimulation == false` → simülasyon kartı gizlenir).
+  - Yeni SwiftData sütunlarının hepsi varsayılan değerlidir (hafif migrasyon). Tıbbi içerik genel rehber niteliğindedir; metinleri değiştirirken temkinli tarafta kal.
+- **Kişiler:** `UserProfile` bir kişidir (`uuid`, `displayName`, `colorIndex`). `WorkoutProgram.ownerID` ve `WorkoutSession.ownerID` kişiye bağlar; seçili kişi `PeopleStore` (`UserDefaults["activePersonID"]`). Her kişinin tek programı vardır; `ProgramRepository.replaceProgram(..., person:)` yalnızca o kişinin programını değiştirir. Önceki ağırlık ön-doldurma ve yarım antrenman kişiye özeldir. Eski tek kişilik veriler açılışta `PeopleMigration` ile ilk kişiye ("Ben") bağlanır. Ekranlar `@Query` sonucunu `.owned(by: profiles.active)` ile süzer.
+- **Videolar:** seçimler `tools/exercise_videos.json` içindedir (her hareket için `pick`: YouTube id, başlık, kanal, süre). Bir videoyu değiştirmek için `pick`'i düzenle, `python3 tools/gen_videos.py` çalıştır. Oynatıcı `WKWebView` + youtube-nocookie gömme; YouTube referer istediği için HTML `https://<bundle id>` tabanıyla yüklenir. İnternet gerekir. Test: her katalog hareketinin videosu olmalı.
+- **Yeni başlayan odağı:** varsayılan seviye "yeni başlıyorum". `ExerciseCatalog.advancedIDs` (halter squat/bench, barfiks, Bulgarian split squat vb.) yeni başlayanlara ancak aynı kalıpta başka seçenek yoksa önerilir. Vücut ağırlığı hareketlerinde antrenman ekranında KG satırı gizlenir.
 - **Buton tasarımı:** `Core/DesignSystem/Theme.swift` — `PrimaryButtonStyle(kind: .accent/.success/.neutral)`, `SecondaryButtonStyle`, `PillButtonStyle`, `PressableStyle`, `ChipPicker`, `.card()`, `.heroCard()`.
 
 ## 7. Test
@@ -139,7 +151,8 @@ Mac'in olduğu için bu yol artık gereksiz; Xcode ile doğrudan kurulum (bölü
 xcodebuild test -project HomeSports.xcodeproj -scheme HomeSports \
   -destination 'platform=iOS Simulator,name=iPhone 16 Pro Max' CODE_SIGNING_ALLOWED=NO
 ```
-27 birim testi (program üretici, çeviri bütünlüğü, simülasyon verisi, analizler, ilerleme simülatörü). Son CI sonucu: **BUILD SUCCEEDED, TEST SUCCEEDED**.
+47 birim testi (program üretici, çeviri, simülasyon verisi, analizler, ilerleme simülatörü, hamilelik, gebelik takvimi, videolar, yeni başlayan kuralı, kişilere göre veri ayrımı). Mac'te yerel: **TEST SUCCEEDED** (47/47).
+UI akışları (`testCaptureMainFlow`, `testCapturePrenatalFlow`) temiz kurulum ister; her birini uygulamayı simülatörden silip `-only-testing:HomeSportsUITests/ScreenshotTests/<test>` ile ayrı çalıştır.
 
 UI akışı + ekran görüntüleri: şema **Screenshots** (`ScreenshotTests`), çıktı `/tmp/HomeSportsShots/*.png`.
 CI karşılığı: `gh workflow run Screenshots --ref main`. (Mac'te cihaz adı farklıysa `-destination`'ı uyarla.)
@@ -149,19 +162,23 @@ CI karşılığı: `gh workflow run Screenshots --ref main`. (Mac'te cihaz adı 
 Doğrulananlar (CI ve simülatör ekran görüntüleriyle): derleme, 27 test, onboarding → program → antrenman → ilerleme → dil değişimi akışı, TR ve EN ekranlar, açık mod.
 
 **Doğrulanmadı / yapılacaklar:**
+- Mac'te (Xcode 27.2, iPhone 18 Pro Max simülatörü) 47 birim testi ve iki UI akışı geçti; iPhone 13'e kurulup açıldı. iPhone 16 Pro Max'e henüz kurulmadı.
+- Hamilelik hareketlerinin çoğunda animasyon yok; pilates topu için çöp adam pozu eklenebilir (`tools/gen_simulations.py`).
 - **Gerçek cihazda hiç çalıştırılmadı** (haptik, ekran kapanmaması, performans).
 - **Karanlık mod** gözle kontrol edilmedi.
 - Onboarding'de kaydırılan içeriğin saat satırının altından görünmesi düzeltildi (`.toolbarBackground(.visible…)`); düzeltmeden sonra yeniden ekran görüntüsü alınmadı.
 - Simülasyonlar temsilidir; video yerine geçmez. Egzersiz videoları yalnızca YouTube arama bağlantısıdır (uydurma video ID'si kullanılmadı).
 - Hareket sayısı 59 (rakip uygulama 500+ iddia ediyor). Eklemek için `ExerciseCatalog.swift` + `ExerciseCatalogEN.swift` + gerekirse simülasyon eşlemesi.
-- Bundle ID `com.example.homesports` yer tutucudur; kendi kimliğinle değiştir.
-- Uygulama ikonu yok (varsayılan boş ikon).
+- Bundle ID `com.mehmetarslan.homesports`, Team `88747P2XYA` (ücretsiz Personal Team) `project.yml`'de; imza 7 günde bir yenilenmeli (bölüm 4.4).
+- Uygulamanın görünen adı **Formda** (`INFOPLIST_KEY_CFBundleDisplayName`); kod, hedef ve bundle ID adı `HomeSports` olarak kaldı (değiştirmek telefondaki verileri siler).
+- İkon: `HomeSports/Resources/Assets.xcassets/AppIcon.appiconset`, `swift tools/make_icon.swift <çıktı.png>` ile üretilir. Koyu/renkli (tinted) ikon varyantları yok.
 - Dinlenme sayacı bitince bildirim yok; yalnızca uygulama açıkken haptik var.
-- Tek aktif program tutulur; yeni program eskisini siler (geçmiş antrenmanlar etkilenmez).
+- Kişi başına tek program tutulur; programı değiştirmek o kişinin eski programını siler (geçmiş antrenmanlar etkilenmez).
+- Videolar otomatik seçildi (başlık ve kanal eşleşmesiyle); içerikleri tek tek izlenip doğrulanmadı. Hamilelik videoları özellikle gözden geçirilmeli.
 
 ## 9. Fikirler (öncelik sırasız)
 
-Uygulama ikonu · dinlenme bitişi için yerel bildirim · Apple Health'e antrenman yazma · Live Activity / Dynamic Island'da dinlenme sayacı · kendi hareketini ekleme · set notları ve RPE · veri dışa aktarma (CSV) · daha fazla hareket ve gömülü video.
+Dinlenme bitişi için yerel bildirim · Apple Health'e antrenman yazma · Live Activity / Dynamic Island'da dinlenme sayacı · kendi hareketini ekleme · set notları ve RPE · veri dışa aktarma (CSV) · daha fazla hareket ve gömülü video.
 
 ## 10. Mac'teki Claude Code için kısa talimat
 

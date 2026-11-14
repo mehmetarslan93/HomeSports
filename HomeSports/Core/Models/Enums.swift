@@ -9,7 +9,7 @@ enum TrainingLocation: String, CaseIterable, Identifiable {
 }
 
 enum Equipment: String, CaseIterable, Identifiable {
-    case dumbbells, bench, inclineBench, pullUpBar, resistanceBand, barbell, squatRack, cable, machines
+    case dumbbells, bench, inclineBench, pullUpBar, resistanceBand, barbell, squatRack, cable, machines, pilatesBall
 
     var id: String { rawValue }
 
@@ -24,6 +24,7 @@ enum Equipment: String, CaseIterable, Identifiable {
         case .squatRack: L("Squat Sehpası", "Squat Rack")
         case .cable: L("Kablo İstasyonu", "Cable Station")
         case .machines: L("Makineler", "Machines")
+        case .pilatesBall: L("Pilates Topu", "Exercise Ball")
         }
     }
 
@@ -38,12 +39,18 @@ enum Equipment: String, CaseIterable, Identifiable {
         case .squatRack: "square.split.2x1.fill"
         case .cable: "cable.connector"
         case .machines: "gearshape.2.fill"
+        case .pilatesBall: "circle.circle.fill"
         }
     }
 
     /// Ev kurulumunda sorulan ekipmanlar.
     static let homeSelectable: [Equipment] = [
         .dumbbells, .bench, .inclineBench, .pullUpBar, .resistanceBand, .barbell, .squatRack
+    ]
+
+    /// Hamilelik programında evde sorulan ekipmanlar (yalnızca hamilelik hareketlerinin kullandıkları).
+    static let prenatalHomeSelectable: [Equipment] = [
+        .pilatesBall, .resistanceBand, .dumbbells, .inclineBench
     ]
 }
 
@@ -114,6 +121,7 @@ enum DayTemplateKind: String, CaseIterable {
     case fullBodyA, fullBodyB, fullBodyC
     case upperA, lowerA, upperB, lowerB
     case pushA, pullA, legsA, pushB, pullB, legsB
+    case prenatalA, prenatalB, prenatalC
 
     var title: String {
         switch self {
@@ -130,6 +138,9 @@ enum DayTemplateKind: String, CaseIterable {
         case .pushB: "Push B"
         case .pullB: "Pull B"
         case .legsB: "Legs B"
+        case .prenatalA: L("Güç A", "Strength A")
+        case .prenatalB: L("Güç B", "Strength B")
+        case .prenatalC: L("Hareketlilik ve Rahatlama", "Mobility & Relaxation")
         }
     }
 
@@ -148,6 +159,9 @@ enum DayTemplateKind: String, CaseIterable {
         case .pushB: L("Üst göğüs · Omuz · Triceps", "Upper chest · Shoulders · Triceps")
         case .pullB: L("Sırt · Biceps", "Back · Biceps")
         case .legsB: L("Arka bacak · Kalça", "Hamstrings · Glutes")
+        case .prenatalA: L("Bacak · Sırt · Kalça · Pelvik taban", "Legs · Back · Glutes · Pelvic floor")
+        case .prenatalB: L("Arka zincir · Üst vücut · Denge", "Posterior chain · Upper body · Stability")
+        case .prenatalC: L("Nefes · Esneme · Hafif kalça çalışması", "Breathing · Stretching · Gentle glute work")
         }
     }
 }
@@ -176,6 +190,8 @@ enum MovementPattern: String, CaseIterable {
     case horizontalPush, inclinePush, chestFly, verticalPush, lateralRaise, tricepsExtension
     case verticalPull, horizontalPull, rearDelt, bicepsCurl
     case squat, lunge, hinge, glute, kneeFlexion, calves, core
+    /// Yalnızca hamilelik programında kullanılan kalıplar.
+    case mobility, pelvicFloor, breathing
 
     var title: String {
         switch self {
@@ -196,6 +212,9 @@ enum MovementPattern: String, CaseIterable {
         case .kneeFlexion: L("Arka bacak bükme", "Leg curl")
         case .calves: L("Baldır", "Calves")
         case .core: L("Karın", "Core")
+        case .mobility: L("Hareketlilik", "Mobility")
+        case .pelvicFloor: L("Pelvik taban", "Pelvic floor")
+        case .breathing: L("Nefes", "Breathing")
         }
     }
 
@@ -222,5 +241,66 @@ enum MovementPattern: String, CaseIterable {
         case .glute: [.hinge]
         default: []
         }
+    }
+}
+
+// MARK: - Hamilelik
+
+enum ProgramMode: String, CaseIterable, Identifiable {
+    case standard, prenatal
+
+    var id: String { rawValue }
+    var title: String { self == .standard ? L("Genel Antrenman", "General Training") : L("Hamilelik", "Pregnancy") }
+    var icon: String { self == .standard ? "dumbbell.fill" : "heart.circle.fill" }
+
+    func programName(split: SplitType, trimester: Trimester, dayCount: Int) -> String {
+        switch self {
+        case .standard: split.programName(dayCount: dayCount)
+        case .prenatal: "\(L("Hamilelik", "Pregnancy")) · \(trimester.title) · \(dayCount) \(L("gün", "days"))"
+        }
+    }
+}
+
+enum Trimester: Int, CaseIterable, Identifiable {
+    case first = 1, second, third
+
+    var id: Int { rawValue }
+    var title: String { L("\(rawValue). Trimester", "Trimester \(rawValue)") }
+
+    static let all = Set(Trimester.allCases)
+    /// Denge ve yük gerektirdiği için son trimesterde önerilmeyen hareketler için.
+    static let firstTwo: Set<Trimester> = [.first, .second]
+
+    /// Tamamlanmış gebelik haftasına göre: 0–13 → 1, 14–27 → 2, 28+ → 3.
+    init(week: Int) {
+        switch week {
+        case ..<14: self = .first
+        case 14..<28: self = .second
+        default: self = .third
+        }
+    }
+}
+
+/// Tahmini doğum tarihi ↔ gebelik haftası dönüşümü (40 hafta = 280 gün). Saf kod; test edilebilir.
+enum PregnancyCalendar {
+    static let totalDays = 280
+    static let weekRange = 4...41
+
+    /// Tamamlanmış gebelik günü sayısı (0...294 arasına sıkıştırılır).
+    static func gestationalDays(dueDate: Date, now: Date = .now, calendar: Calendar = .current) -> Int {
+        let from = calendar.startOfDay(for: now)
+        let to = calendar.startOfDay(for: dueDate)
+        let daysLeft = calendar.dateComponents([.day], from: from, to: to).day ?? 0
+        return min(max(totalDays - daysLeft, 0), totalDays + 14)
+    }
+
+    /// Tamamlanmış hafta, ör. 24 hafta + 3 gün → 24.
+    static func week(dueDate: Date, now: Date = .now, calendar: Calendar = .current) -> Int {
+        gestationalDays(dueDate: dueDate, now: now, calendar: calendar) / 7
+    }
+
+    static func dueDate(week: Int, now: Date = .now, calendar: Calendar = .current) -> Date {
+        let start = calendar.startOfDay(for: now)
+        return calendar.date(byAdding: .day, value: totalDays - week * 7, to: start) ?? start
     }
 }

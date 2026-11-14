@@ -8,8 +8,12 @@ struct InsightsView: View {
         filter: #Predicate<WorkoutSession> { $0.finishedAt != nil },
         sort: \WorkoutSession.startedAt,
         order: .reverse
-    ) private var sessions: [WorkoutSession]
-    @Query(sort: \WorkoutProgram.createdAt, order: .reverse) private var programs: [WorkoutProgram]
+    ) private var allSessions: [WorkoutSession]
+    @Query(sort: \WorkoutProgram.createdAt, order: .reverse) private var allPrograms: [WorkoutProgram]
+    @Query private var profiles: [UserProfile]
+
+    private var sessions: [WorkoutSession] { allSessions.owned(by: profiles.active) }
+    private var programs: [WorkoutProgram] { allPrograms.owned(by: profiles.active) }
 
     var body: some View {
         let samples = ProgressAnalytics.samples(from: sessions)
@@ -26,6 +30,7 @@ struct InsightsView: View {
             }
             .background(Theme.background)
             .navigationTitle(L("İlerleme", "Progress"))
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { PersonMenuButton() } }
         }
     }
 
@@ -33,13 +38,8 @@ struct InsightsView: View {
 
     private func simulatorCard(_ samples: [SetSample]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Eyebrow(text: L("İLERLEME SİMÜLATÖRÜ", "PROGRESSION SIMULATOR"))
-            Text(L("12 hafta sonra nerede olursun?", "Where will you be in 12 weeks?"))
+            Label(L("12 hafta sonra nerede olursun?", "Where will you be in 12 weeks?"), systemImage: "chart.line.uptrend.xyaxis")
                 .font(.title3.bold())
-            Text(L("Programındaki bir hareketi seç; tekrar ve ağırlık artışını hafta hafta ileri saralım. Ekipmanının hangi hafta yetmeyeceğini de gösterir.",
-                   "Pick an exercise from your program and fast-forward reps and weight week by week. It also shows the week your equipment runs out."))
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
             NavigationLink {
                 ProgressionSimulatorView(candidates: SimulationCandidate.make(program: programs.first, samples: samples))
             } label: {

@@ -6,3 +6,4 @@ xcuserdata/
 *.ipa
 Payload/
 build-output/
+build-device/

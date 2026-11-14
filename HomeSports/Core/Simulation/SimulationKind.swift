@@ -57,7 +57,7 @@ extension Exercise {
         case "cable_pushdown": return .pushdown
         case "lat_pulldown", "band_pulldown": return .pulldown
         case "superman_pull", "prone_ytw": return .superman
-        case "single_leg_glute_bridge": return .gluteBridge
+        case "single_leg_glute_bridge", "pn_glute_bridge": return .gluteBridge
         case "sliding_leg_curl": return .slidingCurl
         case "hanging_knee_raise": return .hangingKneeRaise
         case "reverse_crunch": return .reverseCrunch
@@ -82,6 +82,8 @@ extension Exercise {
         case .kneeFlexion: return .legCurl
         case .calves: return .calfRaise
         case .core: return .crunch
+        // Bu kalıpların animasyonu yok; `showsSimulation == false` olduğu için gösterilmez.
+        case .mobility, .pelvicFloor, .breathing: return .squat
         }
     }
 

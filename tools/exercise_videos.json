@@ -1,0 +1,1775 @@
+{
+ "db_bench_press": {
+  "name": "Dumbbell Bench Press",
+  "query": "how to Dumbbell Bench Press proper form",
+  "pick": {
+   "id": "O7ECGhZj_Hc",
+   "title": "How to do flat dumbbell bench press",
+   "channel": "Jay ",
+   "length": 34,
+   "views": 180440
+  },
+  "alternatives": [
+   "5Y3VZsLb1Ys",
+   "QsYre__-aro",
+   "cZalRJCaw20",
+   "O7ECGhZj_Hc",
+   "pKZMNVbfUzQ"
+  ]
+ },
+ "bb_bench_press": {
+  "name": "Barbell Bench Press",
+  "query": "how to Barbell Bench Press proper form",
+  "pick": {
+   "id": "rT7DgCr-3pg",
+   "title": "How To: Barbell Bench Press",
+   "channel": "ScottHermanFitness",
+   "length": 253,
+   "views": 6233683
+  },
+  "alternatives": [
+   "4Y2ZdHCOXok",
+   "rT7DgCr-3pg",
+   "lWFknlOTbyM",
+   "gRVjAtPip0Y",
+   "JvOJdUtx6UQ"
+  ]
+ },
+ "db_floor_press": {
+  "name": "Dumbbell Floor Press",
+  "query": "how to Dumbbell Floor Press proper form",
+  "pick": {
+   "id": "uUGDRwge4F8",
+   "title": "How To: Dumbbell Floor Press",
+   "channel": "ScottHermanFitness",
+   "length": 99,
+   "views": 3480444
+  },
+  "alternatives": [
+   "Bx4QPVH-J1g",
+   "uUGDRwge4F8",
+   "lNdi7VEf2Ew",
+   "T0Y3OBF1bNI",
+   "QsYre__-aro"
+  ]
+ },
+ "push_up": {
+  "name": "Push-up",
+  "query": "how to Push-up proper form",
+  "pick": {
+   "id": "IODxDxX7oi4",
+   "title": "The Perfect Push Up | Do it right!",
+   "channel": "Calisthenicmovement",
+   "length": 218,
+   "views": 41158806
+  },
+  "alternatives": [
+   "I9fsqKE5XHo",
+   "IODxDxX7oi4",
+   "LYGQ1OVGAjI",
+   "WDIpL0pjun0",
+   "xeb5ZuCtnPI"
+  ]
+ },
+ "machine_chest_press": {
+  "name": "Machine Chest Press",
+  "query": "how to Machine Chest Press proper form",
+  "pick": {
+   "id": "n8TOta_pfr4",
+   "title": "How to Use a Chest Press Machine",
+   "channel": "LIVESTRONG",
+   "length": 80,
+   "views": 1157188
+  },
+  "alternatives": [
+   "P8Hx90LdGH4",
+   "VesHgJR14E8",
+   "xUm0BiZCWlQ",
+   "4YpxZXFADmc",
+   "gNBU7hmW2EU"
+  ]
+ },
+ "db_incline_press": {
+  "name": "Incline Dumbbell Press",
+  "query": "how to Incline Dumbbell Press proper form",
+  "pick": {
+   "id": "8iPEnn-ltC8",
+   "title": "How To: Dumbbell Incline Chest Press",
+   "channel": "ScottHermanFitness",
+   "length": 163,
+   "views": 5870254
+  },
+  "alternatives": [
+   "IP4oeKh1Sd4",
+   "OC7Qs_SAO2E",
+   "hChjZQhX1Ls",
+   "QsYre__-aro",
+   "8iPEnn-ltC8"
+  ]
+ },
+ "decline_push_up": {
+  "name": "Feet-Elevated Push-up",
+  "query": "how to Feet-Elevated Push-up proper form",
+  "pick": {
+   "id": "xoX1nSewXgA",
+   "title": "How To Do A Feet Elevated Push Up",
+   "channel": "Danny Nichols Fitness",
+   "length": 37,
+   "views": 8508
+  },
+  "alternatives": [
+   "xoX1nSewXgA",
+   "J21Glo_IuCI",
+   "IODxDxX7oi4",
+   "5QFjmotLfW4",
+   "X7VxeubJSsA"
+  ]
+ },
+ "db_fly": {
+  "name": "Dumbbell Fly",
+  "query": "how to Dumbbell Fly proper form",
+  "pick": {
+   "id": "eozdVDA78K0",
+   "title": "How To: Dumbbell Flys On A Flat Bench",
+   "channel": "ScottHermanFitness",
+   "length": 139,
+   "views": 9093423
+  },
+  "alternatives": [
+   "QENKPHhQVi4",
+   "eozdVDA78K0",
+   "QsYre__-aro",
+   "bgC53-J-6gA",
+   "UKwkChzThig"
+  ]
+ },
+ "cable_fly": {
+  "name": "Cable Fly",
+  "query": "how to Cable Fly proper form",
+  "pick": {
+   "id": "8Um35Es-ROE",
+   "title": "How To: Cable Fly (High-To-Low) || 3 GOLDEN RULES",
+   "channel": "ScottHermanFitness",
+   "length": 233,
+   "views": 407211
+  },
+  "alternatives": [
+   "JUDTGZh4rhg",
+   "mLgYNdxj-Vw",
+   "hrh0K1Oo7Yc",
+   "PRw7ieDBLl4",
+   "K2VJ4HeXb4s"
+  ]
+ },
+ "wide_push_up": {
+  "name": "Wide-Grip Push-up",
+  "query": "how to Wide-Grip Push-up proper form",
+  "pick": {
+   "id": "rr6eFNNDQdU",
+   "title": "How to Do a Wide Grip Push-Up | Chest Workout",
+   "channel": "Howcast",
+   "length": 153,
+   "views": 911940
+  },
+  "alternatives": [
+   "QwTW7DXBw5w",
+   "rr6eFNNDQdU",
+   "m3FTgWtJsFE",
+   "XQyIOgypT00",
+   "-w6r23P-fy8"
+  ]
+ },
+ "db_shoulder_press": {
+  "name": "Dumbbell Shoulder Press",
+  "query": "how to Dumbbell Shoulder Press proper form",
+  "pick": {
+   "id": "qEwKCR5JCog",
+   "title": "How To: Dumbbell Shoulder Press",
+   "channel": "ScottHermanFitness",
+   "length": 144,
+   "views": 12905519
+  },
+  "alternatives": [
+   "vlFGTI5JzjI",
+   "qEwKCR5JCog",
+   "guW_ENwLOMI",
+   "rO_iEImwHyo",
+   "GFblCmuEE18"
+  ]
+ },
+ "bb_overhead_press": {
+  "name": "Barbell Overhead Press",
+  "query": "how to Barbell Overhead Press proper form",
+  "pick": {
+   "id": "KP1sYz2VICk",
+   "title": "How to do the BARBELL OVERHEAD 'MILITARY' PRESS! | 2 Minute Tutorial",
+   "channel": "Max Euceda",
+   "length": 120,
+   "views": 470329
+  },
+  "alternatives": [
+   "KP1sYz2VICk",
+   "QAQ64hK4Xxs",
+   "2yjwXTZQDDI",
+   "_RlRDWO2jfg",
+   "wJlKUo2-P4o"
+  ]
+ },
+ "pike_push_up": {
+  "name": "Pike Push-up",
+  "query": "how to Pike Push-up proper form",
+  "pick": {
+   "id": "RuGjXUHRYSI",
+   "title": "Pike Push Up | The RIGHT way",
+   "channel": "Andrew Alinda",
+   "length": 127,
+   "views": 274091
+  },
+  "alternatives": [
+   "lIZ_C4VJnmc",
+   "fXgou2W10ok",
+   "paCOGgmLCA0",
+   "WSzN0o9kHNg",
+   "RuGjXUHRYSI"
+  ]
+ },
+ "db_lateral_raise": {
+  "name": "Dumbbell Lateral Raise",
+  "query": "how to Dumbbell Lateral Raise proper form",
+  "pick": {
+   "id": "PzsMitRdI_8",
+   "title": "How to do the DUMBBELL LATERAL RAISE! | 2 Minute Tutorial",
+   "channel": "Max Euceda",
+   "length": 121,
+   "views": 508875
+  },
+  "alternatives": [
+   "pgrWjBfaFe8",
+   "PzsMitRdI_8",
+   "ozpcrgmwyto",
+   "Y29xKcze8Ik",
+   "XPPfnSEATJA"
+  ]
+ },
+ "cable_lateral_raise": {
+  "name": "Cable Lateral Raise",
+  "query": "how to Cable Lateral Raise proper form",
+  "pick": {
+   "id": "PPrzBWZDOhA",
+   "title": "Two Ways to Do Cable Lateral Raises",
+   "channel": "Testosterone Nation",
+   "length": 62,
+   "views": 1208422
+  },
+  "alternatives": [
+   "gjXX8g-VPXI",
+   "Sp8be0IFNvk",
+   "BGw_YA3KiHs",
+   "Z5FA9aq3L6A",
+   "PPrzBWZDOhA"
+  ]
+ },
+ "band_lateral_raise": {
+  "name": "Band Lateral Raise",
+  "query": "how to Band Lateral Raise proper form",
+  "pick": {
+   "id": "yfNg5sFndbw",
+   "title": "Band Lateral Raise",
+   "channel": "Men's Health",
+   "length": 47,
+   "views": 259637
+  },
+  "alternatives": [
+   "gfEyrmxbCbw",
+   "aWZUEr7Jfx0",
+   "K5hFLVJnnsw",
+   "NtaPROZOcmM",
+   "yfNg5sFndbw"
+  ]
+ },
+ "db_overhead_triceps": {
+  "name": "Dumbbell Overhead Triceps Extension",
+  "query": "how to Dumbbell Overhead Triceps Extension proper form",
+  "pick": {
+   "id": "YM8iX9BJWjA",
+   "title": "Dumbbell Overhead Triceps Extension",
+   "channel": "Women's Strength Nation by Holly Perkins",
+   "length": 38,
+   "views": 120538
+  },
+  "alternatives": [
+   "-Vyt2QdsR7E",
+   "fYqswDVbJDg",
+   "nRiJVZDpdL0",
+   "X-iV-cG8cYs",
+   "X6LXOWzmUmY"
+  ]
+ },
+ "cable_pushdown": {
+  "name": "Cable Triceps Pushdown",
+  "query": "how to Cable Triceps Pushdown proper form",
+  "pick": {
+   "id": "_w-HpW70nSQ",
+   "title": "HOW TO: Cable Triceps Pushdown || 3 Golden Rules (FOR GROWTH)",
+   "channel": "ScottHermanFitness",
+   "length": 271,
+   "views": 380727
+  },
+  "alternatives": [
+   "-xa-6cQaZKY",
+   "_w-HpW70nSQ",
+   "2-LAMcpzODU",
+   "JDEDaZTEzGE",
+   "-zLyUAo1gMw"
+  ]
+ },
+ "bench_dip": {
+  "name": "Bench Dip",
+  "query": "how to Bench Dip proper form",
+  "pick": {
+   "id": "0326dy_-CzM",
+   "title": "How to Do Triceps Bench Dips",
+   "channel": "LIVESTRONG",
+   "length": 108,
+   "views": 3698505
+  },
+  "alternatives": [
+   "c3ZGl4pAwZ4",
+   "jdFzYGmvDyg",
+   "0326dy_-CzM",
+   "j_WpuVY3wbo",
+   "oA8Sxv2WeOs"
+  ]
+ },
+ "diamond_push_up": {
+  "name": "Diamond Push-up",
+  "query": "how to Diamond Push-up proper form",
+  "pick": {
+   "id": "J0DnG1_S92I",
+   "title": "How To: Diamond Push-Up",
+   "channel": "ScottHermanFitness",
+   "length": 110,
+   "views": 5100223
+  },
+  "alternatives": [
+   "kGhDnFwMY3E",
+   "l02EZAm-qn0",
+   "J0DnG1_S92I",
+   "XtU2VQVuLYs",
+   "dZxDwjNdpPo"
+  ]
+ },
+ "pull_up": {
+  "name": "Pull-up",
+  "query": "how to Pull-up proper form",
+  "pick": {
+   "id": "eGo4IYlbE5g",
+   "title": "The Perfect Pull Up  - Do it right!",
+   "channel": "Calisthenicmovement",
+   "length": 272,
+   "views": 14968449
+  },
+  "alternatives": [
+   "eGo4IYlbE5g",
+   "ScGObDq1DSo",
+   "02HC33YMzew",
+   "_hd2oTEOA1U",
+   "5WHdim80e7o"
+  ]
+ },
+ "chin_up": {
+  "name": "Chin-up",
+  "query": "how to Chin-up proper form",
+  "pick": {
+   "id": "mRy9m2Q9_1I",
+   "title": "Proper Chin-Up Form",
+   "channel": "KILO Strength Society Education",
+   "length": 60,
+   "views": 187153
+  },
+  "alternatives": [
+   "mRy9m2Q9_1I",
+   "Ln3gAdHr8MM",
+   "e1YSApl-QcM",
+   "ScGObDq1DSo",
+   "eGo4IYlbE5g"
+  ]
+ },
+ "lat_pulldown": {
+  "name": "Lat Pulldown",
+  "query": "how to Lat Pulldown proper form",
+  "pick": {
+   "id": "CAwf7n6Luuc",
+   "title": "How To: Lat Pulldown | 3 GOLDEN RULES",
+   "channel": "ScottHermanFitness",
+   "length": 342,
+   "views": 4654085
+  },
+  "alternatives": [
+   "SALxEARiMkw",
+   "CAwf7n6Luuc",
+   "b_eislFFVhk",
+   "j9jtjL8FhPI",
+   "AOpi-p0cJkc"
+  ]
+ },
+ "band_pulldown": {
+  "name": "Band Pulldown",
+  "query": "how to Band Pulldown proper form",
+  "pick": {
+   "id": "8zv8Pray4-w",
+   "title": "Lat Pulldown with Resistance Band",
+   "channel": "Neil & Linds - RWND Fit",
+   "length": 43,
+   "views": 204308
+  },
+  "alternatives": [
+   "SALxEARiMkw",
+   "8zv8Pray4-w",
+   "eItdYA8i5ec",
+   "_97pmOC2tzE"
+  ]
+ },
+ "db_row": {
+  "name": "Single-Arm Dumbbell Row",
+  "query": "how to Single-Arm Dumbbell Row proper form",
+  "pick": {
+   "id": "dFzUjzfih7k",
+   "title": "How to do the SINGLE ARM DUMBBELL ROW! | 2 Minute Tutorial",
+   "channel": "Max Euceda",
+   "length": 120,
+   "views": 1162044
+  },
+  "alternatives": [
+   "dFzUjzfih7k",
+   "gfUg6qWohTk",
+   "ZRSGpBUVcNw",
+   "roCP6wCXPqo",
+   "DMo3HJoawrU"
+  ]
+ },
+ "chest_supported_row": {
+  "name": "Chest-Supported Dumbbell Row",
+  "query": "how to Chest-Supported Dumbbell Row proper form",
+  "pick": {
+   "id": "vmX58YYK3-8",
+   "title": "Perfect Dumbbell Chest Supported Rows (KING of Back Exercises)",
+   "channel": "Seriously Strong Training",
+   "length": 65,
+   "views": 483500
+  },
+  "alternatives": [
+   "ro2vfHfD0DQ",
+   "_b6ch2nIchk",
+   "llFTFDwmGcw",
+   "vmX58YYK3-8",
+   "ym-Mp8tCF00"
+  ]
+ },
+ "bb_row": {
+  "name": "Barbell Row",
+  "query": "how to Barbell Row proper form",
+  "pick": {
+   "id": "9efgcAjQe7E",
+   "title": "How To: Barbell Bent-Over Row",
+   "channel": "ScottHermanFitness",
+   "length": 185,
+   "views": 3235705
+  },
+  "alternatives": [
+   "qXrTDQG1oUQ",
+   "FWJR5Ve8bnQ",
+   "axoeDmW0oAY",
+   "rqTOAM8WoeM",
+   "6jPxFjRBV9s"
+  ]
+ },
+ "seated_cable_row": {
+  "name": "Seated Cable Row",
+  "query": "seated cable row form",
+  "pick": {
+   "id": "vwHG9Jfu4sw",
+   "title": "How to do the SEATED CABLE ROW! | 2 Minute Tutorial",
+   "channel": "Max Euceda",
+   "length": 120,
+   "views": 698656
+  },
+  "alternatives": []
+ },
+ "superman_pull": {
+  "name": "Superman Lat Pull",
+  "query": "how to Superman Lat Pull proper form",
+  "pick": {
+   "id": "v0g5fw3IJRQ",
+   "title": "SUPERMAN LAT PULL DOWN",
+   "channel": "YVETTEVFIT",
+   "length": 22,
+   "views": 7016
+  },
+  "alternatives": [
+   "0rVIf0RpZcA",
+   "FvE1m0mPz8s",
+   "v0g5fw3IJRQ",
+   "OCngKWuiEQA",
+   "gAV_qIi53eo"
+  ]
+ },
+ "db_reverse_fly": {
+  "name": "Dumbbell Reverse Fly",
+  "query": "bent over dumbbell reverse fly form",
+  "pick": {
+   "id": "evXOlgLTPCw",
+   "title": "Bent Over Dumbbell Reverse Fly",
+   "channel": "daniellagimodierept",
+   "length": 35,
+   "views": 1955308
+  },
+  "alternatives": []
+ },
+ "face_pull": {
+  "name": "Face Pull",
+  "query": "how to Face Pull proper form",
+  "pick": {
+   "id": "rep-qVOkqgk",
+   "title": "How To: Face Pull",
+   "channel": "ScottHermanFitness",
+   "length": 163,
+   "views": 5113156
+  },
+  "alternatives": [
+   "ljgqer1ZpXg",
+   "0Po47vvj9g4",
+   "3pToT5_DUiY",
+   "eTCBSFlCJ_s",
+   "rep-qVOkqgk"
+  ]
+ },
+ "band_pull_apart": {
+  "name": "Band Pull-Apart",
+  "query": "how to Band Pull-Apart proper form",
+  "pick": {
+   "id": "stwYTTPXubo",
+   "title": "How To Do Banded Pull-Aparts",
+   "channel": "Tangelo - Seattle Chiropractor + Rehab",
+   "length": 51,
+   "views": 209737
+  },
+  "alternatives": [
+   "stwYTTPXubo",
+   "osRimvxXlKQ",
+   "bYsgk9SrJ48",
+   "mHWlgqPvyxI",
+   "kZDAZFxA3-c"
+  ]
+ },
+ "prone_ytw": {
+  "name": "Prone Y-T-W",
+  "query": "how to Prone Y-T-W proper form",
+  "pick": {
+   "id": "QdGTI4Lshg4",
+   "title": "Prone Y T W",
+   "channel": "The Active Life",
+   "length": 31,
+   "views": 825371
+  },
+  "alternatives": [
+   "QdGTI4Lshg4",
+   "Yv6sUKOwOY8",
+   "X-b1S-rQc9k",
+   "cNvesE8v_bo",
+   "BCDD7o3JKzE"
+  ]
+ },
+ "db_curl": {
+  "name": "Dumbbell Curl",
+  "query": "how to Dumbbell Curl proper form",
+  "pick": {
+   "id": "ykJmrZ5v0Oo",
+   "title": "How to Do a Dumbbell Biceps Curl | Arm Workout",
+   "channel": "Howcast",
+   "length": 109,
+   "views": 8301855
+  },
+  "alternatives": [
+   "XE_pHwbst04",
+   "6DeLZ6cbgWQ",
+   "ykJmrZ5v0Oo",
+   "in7PaeYlhrM",
+   "jjnJHhzZUUM"
+  ]
+ },
+ "incline_db_curl": {
+  "name": "Incline Dumbbell Curl",
+  "query": "how to Incline Dumbbell Curl proper form",
+  "pick": {
+   "id": "soxrZlIl35U",
+   "title": "How To: Seated Incline Dumbbell Bicep Curl",
+   "channel": "ScottHermanFitness",
+   "length": 105,
+   "views": 4337765
+  },
+  "alternatives": [
+   "HhHHBj3qTJ4",
+   "DCe8f6vMe9A",
+   "soxrZlIl35U",
+   "PAnypqTfEuU",
+   "e3zNNfjJszA"
+  ]
+ },
+ "hammer_curl": {
+  "name": "Hammer Curl",
+  "query": "how to Hammer Curl proper form",
+  "pick": {
+   "id": "zC3nLlEvin4",
+   "title": "How To: Dumbbell Hammer Curl",
+   "channel": "ScottHermanFitness",
+   "length": 123,
+   "views": 12785235
+  },
+  "alternatives": [
+   "Hy5L3-QJETc",
+   "8XLxfXROrTo",
+   "BRVDS6HVR9Q",
+   "OPqe0kCxmR8",
+   "zC3nLlEvin4"
+  ]
+ },
+ "bb_curl": {
+  "name": "Barbell Curl",
+  "query": "how to Barbell Curl proper form",
+  "pick": {
+   "id": "kwG2ipFRgfo",
+   "title": "How to Do a Barbell Curl | Arm Workout",
+   "channel": "Howcast",
+   "length": 119,
+   "views": 4277706
+  },
+  "alternatives": [
+   "ZQWL7omZh94",
+   "QZEqB6wUPxQ",
+   "kwG2ipFRgfo",
+   "dDI8ClxRS04",
+   "jjnJHhzZUUM"
+  ]
+ },
+ "bb_back_squat": {
+  "name": "Barbell Back Squat",
+  "query": "how to Barbell Back Squat proper form",
+  "pick": {
+   "id": "SW_C1A-rejs",
+   "title": "How To: Deep Barbell Back Squat",
+   "channel": "ScottHermanFitness",
+   "length": 155,
+   "views": 2310895
+  },
+  "alternatives": [
+   "my0tLDaWyDU",
+   "gcNh17Ckjgg",
+   "9PV96eMj_m4",
+   "aOzrA4FgnM0",
+   "rrJIyZGlK8c"
+  ]
+ },
+ "leg_press": {
+  "name": "Leg Press",
+  "query": "how to Leg Press proper form",
+  "pick": {
+   "id": "IZxyjW7MPJQ",
+   "title": "How To: Seated Leg Press (Cybex)",
+   "channel": "ScottHermanFitness",
+   "length": 156,
+   "views": 2899934
+  },
+  "alternatives": [
+   "K5n2vg3oZa4",
+   "W1SD96lrudY",
+   "iLo4PJ_yXjQ",
+   "ETOAyWM6i6A",
+   "D9tF7fBoDYM"
+  ]
+ },
+ "goblet_squat": {
+  "name": "Goblet Squat",
+  "query": "how to Goblet Squat proper form",
+  "pick": {
+   "id": "CkFzgR55gho",
+   "title": "How to Perform Dumbbell Goblet Squat",
+   "channel": "Physique Development",
+   "length": 87,
+   "views": 560511
+  },
+  "alternatives": [
+   "Mu7aVOjEBdA",
+   "gCESNsDsbqk",
+   "JO7D6GJ98wY",
+   "meJSJEG_sT0",
+   "9KzZD_n2r64"
+  ]
+ },
+ "bw_squat": {
+  "name": "Bodyweight Squat",
+  "query": "how to Bodyweight Squat proper form",
+  "pick": {
+   "id": "8uoaYwS6iFM",
+   "title": "Squat (Bodyweight) | Fit for the 500 | IU Health Sports Performance",
+   "channel": "IU Health",
+   "length": 70,
+   "views": 420770
+  },
+  "alternatives": [
+   "P-yaD24bUE8",
+   "8uoaYwS6iFM",
+   "Ul2idJKmpAc",
+   "H1H1WKSm5CU",
+   "l83R5PblSMA"
+  ]
+ },
+ "db_bulgarian_split_squat": {
+  "name": "Dumbbell Bulgarian Split Squat",
+  "query": "how to Dumbbell Bulgarian Split Squat proper form",
+  "pick": {
+   "id": "Fmjj7wFJWRE",
+   "title": "Bulgarian Split Squat with Dumbbells",
+   "channel": "The Active Life",
+   "length": 20,
+   "views": 373332
+  },
+  "alternatives": [
+   "Fmjj7wFJWRE",
+   "hiLF_pF3EJM",
+   "vgn7bSXkgkA",
+   "SkNsa3eBwLA",
+   "2C-uNgKwPLE"
+  ]
+ },
+ "db_reverse_lunge": {
+  "name": "Dumbbell Reverse Lunge",
+  "query": "dumbbell reverse lunge form",
+  "pick": {
+   "id": "RZKXLMxPF_I",
+   "title": "Dumbbell Reverse Lunges | How To | Proper Form & Technique",
+   "channel": "FITTR",
+   "length": 67,
+   "views": 83704
+  },
+  "alternatives": []
+ },
+ "bw_bulgarian_split_squat": {
+  "name": "Bulgarian Split Squat (Bodyweight)",
+  "query": "how to Bulgarian Split Squat proper form",
+  "pick": {
+   "id": "2C-uNgKwPLE",
+   "title": "How To: Bulgarian Split Squat",
+   "channel": "ScottHermanFitness",
+   "length": 175,
+   "views": 8663491
+  },
+  "alternatives": [
+   "hiLF_pF3EJM",
+   "SkNsa3eBwLA",
+   "vgn7bSXkgkA",
+   "2C-uNgKwPLE",
+   "Fmjj7wFJWRE"
+  ]
+ },
+ "bw_reverse_lunge": {
+  "name": "Reverse Lunge (Bodyweight)",
+  "query": "how to Reverse Lunge proper form",
+  "pick": {
+   "id": "Ry-wqegeKlE",
+   "title": "How To Perform The Reverse Lunge",
+   "channel": "Dr. Carl Baird",
+   "length": 59,
+   "views": 443410
+  },
+  "alternatives": [
+   "Ry-wqegeKlE",
+   "xrPteyQLGAo",
+   "Pwsn3HR4L90",
+   "-Nr6dqEvz3Q",
+   "3XDriUn0udo"
+  ]
+ },
+ "bb_rdl": {
+  "name": "Barbell Romanian Deadlift",
+  "query": "how to Barbell Romanian Deadlift proper form",
+  "pick": {
+   "id": "JCXUYuzwNrM",
+   "title": "How To: Romanian Deadlift (Barbell)",
+   "channel": "ScottHermanFitness",
+   "length": 336,
+   "views": 4536105
+  },
+  "alternatives": [
+   "3VXmecChYYM",
+   "5zmlnbWb-g4",
+   "XxWcirHIwVo",
+   "7j-2w4-P14I",
+   "_oyxCn2iSjU"
+  ]
+ },
+ "db_rdl": {
+  "name": "Dumbbell Romanian Deadlift",
+  "query": "how to Dumbbell Romanian Deadlift proper form",
+  "pick": {
+   "id": "hQgFixeXdZo",
+   "title": "Dumbbell Romanian (RDL) Deadlift |TECHNIQUE for Beginners",
+   "channel": "Mike | J2FIT Strength & Conditioning",
+   "length": 79,
+   "views": 4076677
+  },
+  "alternatives": [
+   "hQgFixeXdZo",
+   "ZEnWV4kguKc",
+   "5WxMW-Fu5KU",
+   "xAL7lHwj30E",
+   "FQKfr1YDhEk"
+  ]
+ },
+ "db_single_leg_rdl": {
+  "name": "Single-Leg Dumbbell RDL",
+  "query": "how to Single-Leg Dumbbell RDL proper form",
+  "pick": {
+   "id": "lI8-igvsnVQ",
+   "title": "Dumbbell Single Leg RDL",
+   "channel": "The Active Life",
+   "length": 25,
+   "views": 731664
+  },
+  "alternatives": [
+   "_DhDkij1vxY",
+   "lI8-igvsnVQ",
+   "-ULvnca_WMs",
+   "J0bEKhnP-Mw",
+   "GoKjrvJi-Iw"
+  ]
+ },
+ "db_hip_thrust": {
+  "name": "Dumbbell Hip Thrust",
+  "query": "how to Dumbbell Hip Thrust proper form",
+  "pick": {
+   "id": "Q2PMzlxGRFU",
+   "title": "Dumbbell Hip Thrust Form Tips",
+   "channel": "O2 Fitness",
+   "length": 22,
+   "views": 39302
+  },
+  "alternatives": [
+   "Q2PMzlxGRFU"
+  ]
+ },
+ "single_leg_glute_bridge": {
+  "name": "Single-Leg Glute Bridge",
+  "query": "how to Single-Leg Glute Bridge proper form",
+  "pick": {
+   "id": "_K_di6h2-Wg",
+   "title": "How to do a Single-Leg Glute Bridge | The Right Way | Well+Good",
+   "channel": "Well+Good",
+   "length": 209,
+   "views": 237866
+  },
+  "alternatives": [
+   "b1zTCyGJXCQ",
+   "yFNjwkUNIao",
+   "AVAXhy6pl7o",
+   "_K_di6h2-Wg",
+   "VUl8R0kn6v4"
+  ]
+ },
+ "leg_curl": {
+  "name": "Leg Curl Machine",
+  "query": "how to Leg Curl Machine proper form",
+  "pick": {
+   "id": "MAbThtU8Sis",
+   "title": "Leg Curl/ Leg Curl Machine",
+   "channel": "Vanderbilt University",
+   "length": 34,
+   "views": 315113
+  },
+  "alternatives": [
+   "t9sTSr-JYSs",
+   "i6m3Vp9H40Y",
+   "3tcjzbziRk0",
+   "oFxEDkppbSQ",
+   "q1cKTmaeQWo"
+  ]
+ },
+ "sliding_leg_curl": {
+  "name": "Sliding Leg Curl (with Towel)",
+  "query": "how to Sliding Leg Curl proper form",
+  "pick": {
+   "id": "dE5d39sErBU",
+   "title": "Eccentric Single-Leg Sliding Leg Curl",
+   "channel": "Men's Health",
+   "length": 74,
+   "views": 200646
+  },
+  "alternatives": [
+   "kkkTfzi2gj4",
+   "Dlazt593cuA",
+   "e17hjjvQLQQ",
+   "dE5d39sErBU",
+   "UaecXxAgsKA"
+  ]
+ },
+ "db_calf_raise": {
+  "name": "Single-Leg Dumbbell Calf Raise",
+  "query": "single leg dumbbell calf raise",
+  "pick": {
+   "id": "uhLjADhUxFM",
+   "title": "Single Leg Dumbbell Calf Raise",
+   "channel": "LivestrongWoman",
+   "length": 49,
+   "views": 106936
+  },
+  "alternatives": []
+ },
+ "bw_calf_raise": {
+  "name": "Single-Leg Calf Raise",
+  "query": "how to Single-Leg Calf Raise proper form",
+  "pick": {
+   "id": "ORT4oJ_R8Qs",
+   "title": "How To: Single-Leg Calf Raise",
+   "channel": "ScottHermanFitness",
+   "length": 107,
+   "views": 440035
+  },
+  "alternatives": [
+   "ElcvJ0kjt6c",
+   "qPd73snQfUs",
+   "ORT4oJ_R8Qs",
+   "s-NoA27XIdM",
+   "gUEffJQ2IdU"
+  ]
+ },
+ "machine_calf_raise": {
+  "name": "Calf Raise Machine",
+  "query": "how to Calf Raise Machine proper form",
+  "pick": {
+   "id": "ffCkIkBODC4",
+   "title": "NEW Planet Fitness Standing Calf Raise Machine (HOW TO USE!)",
+   "channel": "KevTheTrainer",
+   "length": 62,
+   "views": 33734
+  },
+  "alternatives": [
+   "30ygzcJw4v4",
+   "PYZY00hI43w",
+   "SVtg-1loH4c",
+   "D-jcJWDdbbU",
+   "f51Ac8SveFE"
+  ]
+ },
+ "hanging_knee_raise": {
+  "name": "Hanging Knee Raise",
+  "query": "how to Hanging Knee Raise proper form",
+  "pick": {
+   "id": "l7OroezzX9k",
+   "title": "Hanging Knee Raise Tutorial - Proper Form and Technique",
+   "channel": "Runna",
+   "length": 23,
+   "views": 65879
+  },
+  "alternatives": [
+   "l7OroezzX9k",
+   "Pr1ieGZ5atk",
+   "X-ACS9vpRyU",
+   "QyVq5oUBpss",
+   "RD_A-Z15ER4"
+  ]
+ },
+ "reverse_crunch": {
+  "name": "Reverse Crunch",
+  "query": "how to Reverse Crunch proper form",
+  "pick": {
+   "id": "hyv14e2QDq0",
+   "title": "How To Do Reverse Crunches",
+   "channel": "LIVESTRONG",
+   "length": 110,
+   "views": 9854152
+  },
+  "alternatives": [
+   "TJO19eOmax0",
+   "yH-oSzE5_g0",
+   "7rRWy7-Gokg",
+   "XY8KzdDcMFg",
+   "fhrkw1aaP8k"
+  ]
+ },
+ "crunch": {
+  "name": "Crunch",
+  "query": "how to Crunch proper form",
+  "pick": {
+   "id": "Xyd_fa5zoEU",
+   "title": "How to Do Crunches",
+   "channel": "LIVESTRONG",
+   "length": 87,
+   "views": 21723553
+  },
+  "alternatives": [
+   "NGRKFMKhF8s",
+   "0t4t3IpiEao",
+   "Xyd_fa5zoEU",
+   "MKmrqcoCZ-M",
+   "zkQWXbAP9l0"
+  ]
+ },
+ "cable_crunch": {
+  "name": "Cable Crunch",
+  "query": "how to Cable Crunch proper form",
+  "pick": {
+   "id": "AV5PmZJIrrw",
+   "title": "How to PROPERLY Cable Crunch to Shape Your Abs (How to Kneeling Cable Abdominal Crunch)",
+   "channel": "Colossus Fitness",
+   "length": 292,
+   "views": 2686401
+  },
+  "alternatives": [
+   "QR3vANGukK8",
+   "aBd6T01PBqw",
+   "ToJeyhydUxU",
+   "AV5PmZJIrrw",
+   "Y0nXmTZ1Ibs"
+  ]
+ },
+ "pn_diaphragm_breath": {
+  "name": "Diaphragmatic Breathing (360° Breath)",
+  "query": "Diaphragmatic Breathing pregnancy safe exercise",
+  "pick": {
+   "id": "dONs3fHdmf8",
+   "title": "Diaphragmatic Breathing | Pregnancy & Postpartum Training | Baby Let's Move!",
+   "channel": "Baby Let's Move",
+   "length": 131,
+   "views": 7206
+  },
+  "alternatives": [
+   "vj3b219YZUk",
+   "3fHTSzY42rs",
+   "iKniDZF50-w",
+   "qACmOKmUqSE",
+   "jtny8WVKUKQ"
+  ]
+ },
+ "pn_ball_pelvic_tilt": {
+  "name": "Pelvic Tilts on the Ball",
+  "query": "Pelvic Tilts on the Ball pregnancy safe exercise",
+  "pick": {
+   "id": "4YF6C0cr0cE",
+   "title": "Hip Tilts on Exercise Ball (pregnancy)",
+   "channel": "PhysiHub Library",
+   "length": 34,
+   "views": 499
+  },
+  "alternatives": [
+   "pxACsE_bH-Y",
+   "uWHyNtwloLI",
+   "4YF6C0cr0cE",
+   "rY-o9xwId0o",
+   "SiIRiWw0if0"
+  ]
+ },
+ "pn_ball_hip_circle": {
+  "name": "Hip Circles on the Ball",
+  "query": "Hip Circles on the Ball pregnancy safe exercise",
+  "pick": {
+   "id": "ugQ61IIxGVE",
+   "title": "Pregnancy ball exercises: figure 8 hip circles | BABYGO®",
+   "channel": "BABYGO®",
+   "length": 77,
+   "views": 30636
+  },
+  "alternatives": [
+   "r-vjLkny7yE",
+   "ugQ61IIxGVE",
+   "pxACsE_bH-Y",
+   "AERzKViXfMM",
+   "uWHyNtwloLI"
+  ]
+ },
+ "pn_cat_cow": {
+  "name": "Cat–Cow",
+  "query": "Cat–Cow pregnancy safe exercise",
+  "pick": {
+   "id": "LympZqVz14s",
+   "title": "How to Do Prenatal Yoga Cat & Cow Pose | Pregnancy Workout",
+   "channel": "Howcast",
+   "length": 94,
+   "views": 143701
+  },
+  "alternatives": [
+   "LympZqVz14s",
+   "8VzhoBKGbLQ",
+   "LIVJZZyZ2qM",
+   "rvnzPqXhfOg",
+   "9uY-vvV4Lgc"
+  ]
+ },
+ "pn_open_book": {
+  "name": "Side-Lying Open Book",
+  "query": "side lying open book stretch",
+  "pick": {
+   "id": "YMswmjk7Qj4",
+   "title": "Thoracic Rotation  Open Book",
+   "channel": "Momentum Physical Therapy",
+   "length": 57,
+   "views": 94046
+  },
+  "alternatives": [
+   "-e4EXjcN7yE",
+   "EHZJns1bXPM",
+   "-FH_k9B_zBI",
+   "M8XASi9Tnus",
+   "T0aOuLel-NE"
+  ]
+ },
+ "pn_child_pose": {
+  "name": "Wide-Knee Child's Pose",
+  "query": "Wide-Knee Child's Pose pregnancy safe exercise",
+  "pick": {
+   "id": "nC63qwY8Yk0",
+   "title": "A. Pregnancy Wide Leg Child’s Pose",
+   "channel": "RAI Chiropractic",
+   "length": 31,
+   "views": 225
+  },
+  "alternatives": [
+   "ZkexBo_0klw",
+   "xQYwPT15eeg",
+   "PX5X3_vVYg8",
+   "nC63qwY8Yk0",
+   "uxY2UofbghA"
+  ]
+ },
+ "pn_side_stretch": {
+  "name": "Seated Side Stretch",
+  "query": "Seated Side Stretch pregnancy safe exercise",
+  "pick": {
+   "id": "INGc2S532rU",
+   "title": "C. Pregnancy Seated Side Bend Stretch",
+   "channel": "RAI Chiropractic",
+   "length": 29,
+   "views": 659
+  },
+  "alternatives": [
+   "0_dXf3_Sbuk",
+   "X_g2_g1f-vM",
+   "INGc2S532rU",
+   "MDDI4KVono4",
+   "0ZgHkOWk-_8"
+  ]
+ },
+ "pn_wall_pelvic_tilt": {
+  "name": "Standing Pelvic Tilt at the Wall",
+  "query": "Standing Pelvic Tilt at the Wall pregnancy safe exercise",
+  "pick": {
+   "id": "Oohevymcf7Q",
+   "title": "Exercises for Pregnancy: Standing Pelvic Tilts",
+   "channel": "PhysioExercises",
+   "length": 62,
+   "views": 95166
+  },
+  "alternatives": [
+   "vgIIrBxblTg",
+   "9ygJazIDgHc",
+   "jjLy--g4DHc",
+   "eT2qo-Ut4vI",
+   "PE7La0gr4Qo"
+  ]
+ },
+ "pn_ball_wall_squat": {
+  "name": "Wall Squat with the Ball",
+  "query": "Wall Squat with the Ball pregnancy safe exercise",
+  "pick": {
+   "id": "JZRJlw76qc4",
+   "title": "Exercises for Pregnancy: Swiss Ball Wall Squats",
+   "channel": "PhysioExercises",
+   "length": 57,
+   "views": 6742
+  },
+  "alternatives": [
+   "St5Wn3ZF3RA",
+   "pxACsE_bH-Y",
+   "5zkMRTprexM",
+   "AERzKViXfMM",
+   "JZRJlw76qc4"
+  ]
+ },
+ "pn_goblet_box_squat": {
+  "name": "Light Goblet Squat to a Chair",
+  "query": "Light Goblet Squat to a Chair pregnancy safe exercise",
+  "pick": {
+   "id": "fjfCLULU-6g",
+   "title": "Counterbalance Goblet Squat #PregnancyFitness #PelvicFloorPT #PostpartumRecovery",
+   "channel": "Strong From Within",
+   "length": 241,
+   "views": 1013
+  },
+  "alternatives": [
+   "ZluKq0l4zEc",
+   "EV8KLkXt4y4",
+   "fjfCLULU-6g",
+   "xxUok-bsgpQ",
+   "QW1FRot72nk"
+  ]
+ },
+ "pn_db_sumo_squat": {
+  "name": "Dumbbell Sumo Squat",
+  "query": "Dumbbell Sumo Squat pregnancy safe exercise",
+  "pick": {
+   "id": "hiJ_NB6eY6s",
+   "title": "Dumbbell Sumo Squat - Pregnant",
+   "channel": "Valkyrie Training ",
+   "length": 26,
+   "views": 134
+  },
+  "alternatives": [
+   "oHbxRumbb6g",
+   "lhJ7p-YlnRI",
+   "hiJ_NB6eY6s",
+   "vBA3vyOxJv0",
+   "3WNmEfLx_mI"
+  ]
+ },
+ "pn_chair_squat": {
+  "name": "Sit-to-Stand from a Chair",
+  "query": "Sit-to-Stand from a Chair pregnancy safe exercise",
+  "pick": {
+   "id": "HaH51-8VLXM",
+   "title": "How to stand from a sitting position during advanced pregnancy.",
+   "channel": "Dr. Moyub Healthcare TV",
+   "length": 63,
+   "views": 1090
+  },
+  "alternatives": [
+   "ZdJ4zBHro4w",
+   "ITv-_BkcrD0",
+   "eutszbtbJM8",
+   "AAJvPJ9f7Dw",
+   "HaH51-8VLXM"
+  ]
+ },
+ "pn_supported_split_squat": {
+  "name": "Supported Split Squat",
+  "query": "Supported Split Squat pregnancy safe exercise",
+  "pick": {
+   "id": "vSoLe9236Ho",
+   "title": "Pregnancy Bodyweight Split Squat",
+   "channel": "Girls Gone Strong | Women's Health & Fitness",
+   "length": 125,
+   "views": 6312
+  },
+  "alternatives": [
+   "XKn25AON1RE",
+   "nXgZ0smNacE",
+   "GE6a5NIkg2I",
+   "XjMHwv7BD_4",
+   "vSoLe9236Ho"
+  ]
+ },
+ "pn_db_rdl": {
+  "name": "Light Dumbbell Romanian Deadlift",
+  "query": "romanian deadlift pregnancy",
+  "pick": {
+   "id": "Cvu79cNBN6U",
+   "title": "Exercise During Pregnancy - Episode 4 - Deadlifts",
+   "channel": "Michigan Medicine",
+   "length": 87,
+   "views": 4486
+  },
+  "alternatives": [
+   "OFWDwis-dAU"
+  ]
+ },
+ "pn_hip_hinge": {
+  "name": "Bodyweight Hip Hinge",
+  "query": "Bodyweight Hip Hinge pregnancy safe exercise",
+  "pick": {
+   "id": "2W_gXhut5S8",
+   "title": "How to Do a Hip Hinge: A Guide from Physical Therapists",
+   "channel": "Hinge Health",
+   "length": 58,
+   "views": 151957
+  },
+  "alternatives": [
+   "2W_gXhut5S8",
+   "fP6023bDwjw",
+   "esORk_wQ82U",
+   "WiJGmT5w7XY",
+   "UOhTJJkx81Q"
+  ]
+ },
+ "pn_band_lateral_walk": {
+  "name": "Banded Lateral Walk",
+  "query": "Banded Lateral Walk pregnancy safe exercise",
+  "pick": {
+   "id": "PhNkkOieB-8",
+   "title": "Lateral Band Walk",
+   "channel": "Women's Strength Nation by Holly Perkins",
+   "length": 34,
+   "views": 472158
+  },
+  "alternatives": [
+   "bNBG-By6yYw",
+   "vExUfXBDCSw",
+   "r518lkD3iwo",
+   "sZ1vcY_VcwA",
+   "zT09KKiAJ0w"
+  ]
+ },
+ "pn_band_clamshell": {
+  "name": "Banded Clamshell",
+  "query": "Banded Clamshell pregnancy safe exercise",
+  "pick": {
+   "id": "6mA03l768aY",
+   "title": "Clamshell || Exercise To Tone Your Legs During Pregnancy",
+   "channel": "Baby Bump",
+   "length": 65,
+   "views": 786
+  },
+  "alternatives": [
+   "s5MqJ5vat0k",
+   "SxMHvH8tiM8",
+   "99eXXO9Z9z0",
+   "6mA03l768aY",
+   "KCzugMN9Z2Y"
+  ]
+ },
+ "pn_band_hip_abduction": {
+  "name": "Standing Banded Hip Abduction",
+  "query": "standing banded hip abduction",
+  "pick": {
+   "id": "CRpDEFu-a9c",
+   "title": "Standing Band Hip Abduction",
+   "channel": "OPEX Fitness",
+   "length": 15,
+   "views": 91381
+  },
+  "alternatives": []
+ },
+ "pn_glute_bridge": {
+  "name": "Glute Bridge (First Trimester Only)",
+  "query": "Glute Bridge pregnancy safe exercise",
+  "pick": {
+   "id": "tyHnTLPu4Ss",
+   "title": "Pregnancy Bodyweight Glute Bridge",
+   "channel": "Girls Gone Strong | Women's Health & Fitness",
+   "length": 72,
+   "views": 32736
+  },
+  "alternatives": [
+   "CRsOQPMe9bg",
+   "pSLAK5n5Vpw",
+   "nyQp8iNfix8",
+   "pEVSPt0q7wg",
+   "yBaZVBh1lrc"
+  ]
+ },
+ "pn_donkey_kick": {
+  "name": "All-Fours Glute Kickback",
+  "query": "All-Fours Glute Kickback pregnancy safe exercise",
+  "pick": {
+   "id": "VC3oeZWx76A",
+   "title": "Prenatal Fitness - Glute Kickback",
+   "channel": "TD Fitness",
+   "length": 46,
+   "views": 133
+  },
+  "alternatives": [
+   "bDsLXioazNc",
+   "BNDw4ciQoQI",
+   "VC3oeZWx76A",
+   "cFB_YEuv520",
+   "yBaZVBh1lrc"
+  ]
+ },
+ "pn_clamshell": {
+  "name": "Clamshell",
+  "query": "Clamshell pregnancy safe exercise",
+  "pick": {
+   "id": "6mA03l768aY",
+   "title": "Clamshell || Exercise To Tone Your Legs During Pregnancy",
+   "channel": "Baby Bump",
+   "length": 65,
+   "views": 786
+  },
+  "alternatives": [
+   "6mA03l768aY",
+   "s5MqJ5vat0k",
+   "SxMHvH8tiM8",
+   "Ilg-gQY2Rxc",
+   "gFyIjunfbbg"
+  ]
+ },
+ "pn_side_leg_raise": {
+  "name": "Side-Lying Leg Raise",
+  "query": "Side-Lying Leg Raise pregnancy safe exercise",
+  "pick": {
+   "id": "RGsSXA11zpY",
+   "title": "Sidelying Leg Raise Pregnancy",
+   "channel": "movementpractitioner",
+   "length": 20,
+   "views": 1004
+  },
+  "alternatives": [
+   "mO_owb5zqyc",
+   "USQ827zBMdA",
+   "ioobTUBNpDg",
+   "a5uFPRLSXjo",
+   "c637OEOoMs0"
+  ]
+ },
+ "pn_calf_raise": {
+  "name": "Supported Calf Raise",
+  "query": "Supported Calf Raise pregnancy safe exercise",
+  "pick": {
+   "id": "4uPCKQqUWTM",
+   "title": "Exercises for Pregnancy: Calf Raises",
+   "channel": "PhysioExercises",
+   "length": 51,
+   "views": 2081
+  },
+  "alternatives": [
+   "XYH_gcS1OnY",
+   "4uPCKQqUWTM",
+   "-Pln1k29j1M",
+   "SgEDdhyT7lE",
+   "oHbxRumbb6g"
+  ]
+ },
+ "pn_machine_chest_press": {
+  "name": "Machine Chest Press (Light)",
+  "query": "Machine Chest Press pregnancy safe exercise",
+  "pick": {
+   "id": "-Rexk5K7sPM",
+   "title": "Incline Chest Press | Exercise During Pregnancy",
+   "channel": "chiropractic singapore",
+   "length": 23,
+   "views": 398
+  },
+  "alternatives": [
+   "ciApH-Y0nyM",
+   "Rpb8F_ij0B8",
+   "Hqv-nicibAc",
+   "-Rexk5K7sPM"
+  ]
+ },
+ "pn_wall_push_up": {
+  "name": "Wall Push-up",
+  "query": "Wall Push-up pregnancy safe exercise",
+  "pick": {
+   "id": "3dcDbbUDCtU",
+   "title": "Prenatal Fitness - Wall Push Up",
+   "channel": "TD Fitness",
+   "length": 83,
+   "views": 4244
+  },
+  "alternatives": [
+   "y07lRV94DY4",
+   "AZRaf-TRETg",
+   "Zd990gYvDvA",
+   "GA4YEl_AKZc",
+   "0EPdooqsMVM"
+  ]
+ },
+ "pn_incline_db_press": {
+  "name": "Incline Dumbbell Press",
+  "query": "Incline Dumbbell Press pregnancy safe exercise",
+  "pick": {
+   "id": "Rpb8F_ij0B8",
+   "title": "Incline Chest Press (pregnancy)",
+   "channel": "Stacey Schaedler Strength",
+   "length": 34,
+   "views": 236
+  },
+  "alternatives": [
+   "c4hw0hEeMhg",
+   "Rpb8F_ij0B8",
+   "zqTh2f0B7Io",
+   "8y1nLEhXxdM",
+   "ciApH-Y0nyM"
+  ]
+ },
+ "pn_incline_push_up": {
+  "name": "Incline Push-up (Hands on a Table)",
+  "query": "Incline Push-up pregnancy safe exercise",
+  "pick": {
+   "id": "NaqYL-vmiqs",
+   "title": "Exercise During Pregnancy - Episode 2 - Incline Pushups",
+   "channel": "Michigan Medicine",
+   "length": 79,
+   "views": 8919
+  },
+  "alternatives": [
+   "NaqYL-vmiqs",
+   "feAev0j7y58",
+   "ZKdmg4JSXSY",
+   "76TQU7iZlsI",
+   "SHQKd1-y0G0"
+  ]
+ },
+ "pn_seated_shoulder_press": {
+  "name": "Seated Dumbbell Shoulder Press",
+  "query": "Seated Dumbbell Shoulder Press pregnancy safe exercise",
+  "pick": {
+   "id": "ElzQ_o9lW3Q",
+   "title": "Seated Shoulder Press Exercise for Pregnancy with Alison",
+   "channel": "Active Iron",
+   "length": 47,
+   "views": 324
+  },
+  "alternatives": [
+   "ElzQ_o9lW3Q",
+   "TsduLWuhlFM",
+   "nQh2LvHVK-0",
+   "poD_-zaG9hk",
+   "Ur76wC0mVow"
+  ]
+ },
+ "pn_seated_lateral_raise": {
+  "name": "Seated Lateral Raise",
+  "query": "Seated Lateral Raise pregnancy safe exercise",
+  "pick": {
+   "id": "JUmw2R4Wesg",
+   "title": "Work It! Pregnancy Series Lateral Raises",
+   "channel": "The Chronicle Telegram",
+   "length": 76,
+   "views": 1902
+  },
+  "alternatives": [
+   "JUmw2R4Wesg",
+   "hVrDxpugX8k",
+   "pFiS1Ig0XCw",
+   "HAcWL7mvLfw",
+   "-zkpEA0a_dE"
+  ]
+ },
+ "pn_seated_cable_row": {
+  "name": "Seated Cable Row (Light)",
+  "query": "Seated Cable Row pregnancy safe exercise",
+  "pick": {
+   "id": "YG7Z2XI6fuw",
+   "title": "TSMM - Pregnancy Seated Cable Row",
+   "channel": "The Strong Mum's Method",
+   "length": 36,
+   "views": 98
+  },
+  "alternatives": [
+   "4R60EUBMiH8",
+   "YG7Z2XI6fuw",
+   "Wb59EbLAZlI",
+   "CsROhQ1onAg"
+  ]
+ },
+ "pn_supported_db_row": {
+  "name": "Supported One-Arm Dumbbell Row",
+  "query": "Supported One-Arm Dumbbell Row pregnancy safe exercise",
+  "pick": {
+   "id": "GJK-lwqAvDY",
+   "title": "One arm row *pregnant*",
+   "channel": "Amanda Viglione",
+   "length": 26,
+   "views": 20
+  },
+  "alternatives": [
+   "whIIY4azUOU",
+   "unwHmKngYV4",
+   "REjputQ5S4U",
+   "GJK-lwqAvDY",
+   "CilL_8vlsLk"
+  ]
+ },
+ "pn_band_row": {
+  "name": "Seated Band Row",
+  "query": "seated resistance band row pregnancy",
+  "pick": {
+   "id": "9-mV1qnzD3U",
+   "title": "Exercises for Pregnancy: Band Rows",
+   "channel": "PhysioExercises",
+   "length": 52,
+   "views": 1051
+  },
+  "alternatives": [
+   "ettbHdH9uic"
+  ]
+ },
+ "pn_wall_angel": {
+  "name": "Wall Angel",
+  "query": "Wall Angel pregnancy safe exercise",
+  "pick": {
+   "id": "iHu4owaOGpA",
+   "title": "First Trimester Pregnancy Exercise - Wall Angel",
+   "channel": "BlueJay Mobile Health",
+   "length": 48,
+   "views": 729
+  },
+  "alternatives": [
+   "LcG8eFuMnSU",
+   "iHu4owaOGpA",
+   "SxMHvH8tiM8",
+   "Qlan0IApO7o",
+   "y07lRV94DY4"
+  ]
+ },
+ "pn_lat_pulldown": {
+  "name": "Lat Pulldown (Light)",
+  "query": "Lat Pulldown pregnancy safe exercise",
+  "pick": {
+   "id": "B5mrUh6K9Rs",
+   "title": "8 High Risk Pregnancy Upper Body Exercise - Lat Pulldown",
+   "channel": "expectingfitness",
+   "length": 89,
+   "views": 760
+  },
+  "alternatives": [
+   "B5mrUh6K9Rs",
+   "oh3D2fdTPdw",
+   "8y1nLEhXxdM",
+   "z5ANoVQLWx4",
+   "zqTh2f0B7Io"
+  ]
+ },
+ "pn_band_pull_apart": {
+  "name": "Band Pull-Apart",
+  "query": "Band Pull-Apart pregnancy safe exercise",
+  "pick": {
+   "id": "SzA3iKcaR7E",
+   "title": "Pregnancy Band Pull-Apart",
+   "channel": "Girls Gone Strong | Women's Health & Fitness",
+   "length": 147,
+   "views": 6910
+  },
+  "alternatives": [
+   "SzA3iKcaR7E",
+   "VBKOzN2KQXw",
+   "wN77eF-wB1I",
+   "hfdWgmfNLXw",
+   "vFDgmN-zahI"
+  ]
+ },
+ "pn_pallof_press": {
+  "name": "Band Pallof Press",
+  "query": "Band Pallof Press pregnancy safe exercise",
+  "pick": {
+   "id": "zF1avpPOQks",
+   "title": "Pregnancy Banded Pallof Press",
+   "channel": "Get Peachy",
+   "length": 50,
+   "views": 2718
+  },
+  "alternatives": [
+   "cGS4efYgNO4",
+   "Ez9e5owhoWw",
+   "HVZr5nz4dKE",
+   "zF1avpPOQks",
+   "u9A5x-RSQk0"
+  ]
+ },
+ "pn_ball_seated_march": {
+  "name": "Seated March on the Ball",
+  "query": "Seated March on the Ball pregnancy safe exercise",
+  "pick": {
+   "id": "Mp-0064N4pg",
+   "title": "Pregnancy Exercises - Sitting on a Gym ball",
+   "channel": "Rehab My Patient",
+   "length": 42,
+   "views": 19694
+  },
+  "alternatives": [
+   "Mp-0064N4pg",
+   "rY-o9xwId0o",
+   "pxACsE_bH-Y",
+   "St5Wn3ZF3RA",
+   "uWHyNtwloLI"
+  ]
+ },
+ "pn_bird_dog": {
+  "name": "Bird Dog",
+  "query": "Bird Dog pregnancy safe exercise",
+  "pick": {
+   "id": "IcvBdaecHhQ",
+   "title": "Pregnancy Bodyweight Bird Dog",
+   "channel": "Girls Gone Strong | Women's Health & Fitness",
+   "length": 112,
+   "views": 13227
+  },
+  "alternatives": [
+   "1Yp1GwqvQVA",
+   "FPl-jehAW9g",
+   "qP_4CIdaoZE",
+   "-Z-j2wtv5jo",
+   "XVstjTrJIaY"
+  ]
+ },
+ "pn_side_plank_knees": {
+  "name": "Side Plank on the Knees",
+  "query": "Side Plank on the Knees pregnancy safe exercise",
+  "pick": {
+   "id": "ao_BBTYIVEk",
+   "title": "Pregnancy Side Plank Off Knees and Toes",
+   "channel": "Girls Gone Strong | Women's Health & Fitness",
+   "length": 133,
+   "views": 17755
+  },
+  "alternatives": [
+   "GjBkU8Wi4fo",
+   "7WwMNfpnGfk",
+   "9ukRLKupJ2A",
+   "wSXlpIr6dqQ",
+   "pvQKIWdeA7I"
+  ]
+ },
+ "pn_standing_march": {
+  "name": "Supported Standing March",
+  "query": "standing march pregnancy exercise",
+  "pick": {
+   "id": "xom-st-GwW4",
+   "title": "Standing March",
+   "channel": "MU Health",
+   "length": 26,
+   "views": 156247
+  },
+  "alternatives": [
+   "Qd4QBIoKrJM",
+   "xom-st-GwW4",
+   "shdbEBpDUTk",
+   "8-If0Y2SZns",
+   "JrSawLKiqNM"
+  ]
+ },
+ "pn_ball_pelvic_floor": {
+  "name": "Pelvic Floor Breathing on the Ball",
+  "query": "Pelvic Floor Breathing on the Ball pregnancy safe exercise",
+  "pick": {
+   "id": "NQS8d1U_his",
+   "title": "4 Min Birth Ball Exercises to Strengthen Pelvic Floor | Quick Pregnancy Pelvic Floor Workout",
+   "channel": "PregActive",
+   "length": 252,
+   "views": 6998
+  },
+  "alternatives": [
+   "pxACsE_bH-Y",
+   "cInMEfb-_O8",
+   "rY-o9xwId0o",
+   "AERzKViXfMM",
+   "Ilg-gQY2Rxc"
+  ]
+ },
+ "pn_kegel": {
+  "name": "Pelvic Floor Exercise (Kegel)",
+  "query": "how to do kegel exercises pregnancy",
+  "pick": {
+   "id": "oVKemhvgekk",
+   "title": "How to Do Kegel Exercises | Pregnancy Workout",
+   "channel": "Howcast",
+   "length": 84,
+   "views": 474680
+  },
+  "alternatives": [
+   "Ilg-gQY2Rxc",
+   "b5M_MTk_4eM",
+   "JMGbkrMsLjU",
+   "QhzzGfrcRGI",
+   "mLT04Gm-tD4"
+  ]
+ }
+}
