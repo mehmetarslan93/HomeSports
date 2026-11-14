@@ -3,7 +3,8 @@ import Foundation
 /// Statik katalog öğesi. Kullanıcı verisi değil; bu yüzden SwiftData modeli değil, değer tipi.
 struct Exercise: Identifiable, Hashable {
     let id: String
-    let name: String
+    /// Türkçe (temel dil) içerik. Diğer diller `ExerciseTranslations` üzerinden gelir.
+    let baseName: String
     let pattern: MovementPattern
     let primaryMuscle: MuscleGroup
     let secondaryMuscles: [MuscleGroup]
@@ -13,8 +14,16 @@ struct Exercise: Identifiable, Hashable {
     let priority: Int
     /// Takip ekranındaki +/- adımı (kg).
     let weightStep: Double
-    let steps: [String]
-    let tips: [String]
+    let baseSteps: [String]
+    let baseTips: [String]
+
+    private var translation: ExerciseTranslation? {
+        L10n.language == .en ? ExerciseTranslations.english[id] : nil
+    }
+
+    var name: String { translation?.name ?? baseName }
+    var steps: [String] { translation?.steps ?? baseSteps }
+    var tips: [String] { translation?.tips ?? baseTips }
 
     /// Dışarıdan yük eklenebiliyor mu (dambıl/halter/kablo/makine)?
     var isExternallyLoaded: Bool {
@@ -25,10 +34,17 @@ struct Exercise: Identifiable, Hashable {
     /// İleride pakete gömülü videolar için `Bundle.main.url(forResource: id, withExtension: "mp4")` eklenebilir.
     var videoURL: URL? {
         var components = URLComponents(string: "https://www.youtube.com/results")
-        components?.queryItems = [URLQueryItem(name: "search_query", value: "\(name) nasıl yapılır doğru form")]
+        let query = L("\(name) nasıl yapılır doğru form", "\(name) proper form tutorial")
+        components?.queryItems = [URLQueryItem(name: "search_query", value: query)]
         return components?.url
     }
 
     static func == (lhs: Exercise, rhs: Exercise) -> Bool { lhs.id == rhs.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
+}
+
+struct ExerciseTranslation {
+    let name: String
+    let steps: [String]
+    let tips: [String]
 }

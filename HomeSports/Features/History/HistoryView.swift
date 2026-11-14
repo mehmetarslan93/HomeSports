@@ -29,13 +29,14 @@ struct HistoryView: View {
             .overlay {
                 if sessions.isEmpty {
                     ContentUnavailableView(
-                        "Henüz antrenman yok",
+                        L("Henüz antrenman yok", "No workouts yet"),
                         systemImage: "figure.strengthtraining.traditional",
-                        description: Text("Tamamladığın antrenmanlar burada listelenir.")
+                        description: Text(L("Tamamladığın antrenmanlar burada listelenir.",
+                                            "Your completed workouts are listed here."))
                     )
                 }
             }
-            .navigationTitle("Geçmiş")
+            .navigationTitle(L("Geçmiş", "History"))
         }
     }
 }
@@ -46,16 +47,16 @@ struct SessionRow: View {
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
-                Text(session.title).font(.headline)
-                Text(session.startedAt.formatted(date: .abbreviated, time: .shortened))
+                Text(session.displayTitle).font(.headline)
+                Text(session.startedAt.localized(date: .abbreviated, time: .shortened))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
             Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 4) {
-                Text("\(session.completedSetCount) set · \(session.duration.durationText)")
+                Text("\(session.completedSetCount) \(L("set", "sets")) · \(session.duration.durationText)")
                     .font(.subheadline)
-                Text("\(session.totalVolume.kgText) kg hacim")
+                Text("\(session.totalVolume.kgText) kg \(L("hacim", "volume"))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -71,25 +72,25 @@ struct SessionDetailView: View {
     var body: some View {
         List {
             Section {
-                LabeledContent("Tarih", value: session.startedAt.formatted(date: .long, time: .shortened))
-                LabeledContent("Süre", value: session.duration.durationText)
-                LabeledContent("Toplam hacim", value: "\(session.totalVolume.kgText) kg")
+                LabeledContent(L("Tarih", "Date"), value: session.startedAt.localized(date: .long, time: .shortened))
+                LabeledContent(L("Süre", "Duration"), value: session.duration.durationText)
+                LabeledContent(L("Toplam hacim", "Total volume"), value: "\(session.totalVolume.kgText) kg")
             }
 
             ForEach(session.sortedExercises.filter { !$0.completedSets.isEmpty }) { exercise in
-                Section(exercise.exerciseName) {
+                Section(exercise.displayName) {
                     ForEach(Array(exercise.completedSets.enumerated()), id: \.element.persistentModelID) { index, set in
                         HStack {
                             Text("Set \(index + 1)").foregroundStyle(.secondary)
                             Spacer()
-                            Text(set.weight > 0 ? "\(set.weight.kgText) kg × \(set.reps)" : "\(set.reps) tekrar")
+                            Text(SetFormat.text(weight: set.weight, reps: set.reps))
                                 .monospacedDigit()
                         }
                     }
                 }
             }
         }
-        .navigationTitle(session.title)
+        .navigationTitle(session.displayTitle)
         .navigationBarTitleDisplayMode(.inline)
     }
 }

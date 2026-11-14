@@ -27,13 +27,14 @@ struct ExercisePrescription: Equatable {
 }
 
 struct DayBlueprint: Equatable {
-    let title: String
-    let focus: String
+    let kind: DayTemplateKind
+    var title: String { kind.title }
+    var focus: String { kind.focus }
     let exercises: [ExercisePrescription]
 }
 
 struct ProgramBlueprint: Equatable {
-    let name: String
+    var name: String { split.programName(dayCount: days.count) }
     let split: SplitType
     let days: [DayBlueprint]
     /// Eldeki ekipmanla (alternatifleri dahil) doldurulamayan hareket kalıpları.
@@ -44,8 +45,7 @@ struct ProgramBlueprint: Equatable {
 
 struct ProgramGenerator {
     private struct DayTemplate {
-        let title: String
-        let focus: String
+        let kind: DayTemplateKind
         let slots: [MovementPattern]
     }
 
@@ -80,11 +80,10 @@ struct ProgramGenerator {
                 prescriptions.append(prescription(for: exercise, level: request.level))
             }
 
-            days.append(DayBlueprint(title: template.title, focus: template.focus, exercises: prescriptions))
+            days.append(DayBlueprint(kind: template.kind, exercises: prescriptions))
         }
 
         return ProgramBlueprint(
-            name: "\(request.split.title) · \(dayCount) gün",
             split: request.split,
             days: days,
             unfilledPatterns: unfilled
@@ -169,38 +168,25 @@ struct ProgramGenerator {
         switch split {
         case .fullBody:
             [
-                DayTemplate(title: "Full Body A", focus: "Squat + yatay itiş/çekiş",
-                            slots: [.squat, .horizontalPush, .horizontalPull, .hinge, .verticalPush, .bicepsCurl, .core]),
-                DayTemplate(title: "Full Body B", focus: "Tek bacak + dikey çekiş",
-                            slots: [.lunge, .verticalPull, .inclinePush, .glute, .lateralRaise, .tricepsExtension, .core]),
-                DayTemplate(title: "Full Body C", focus: "Arka zincir + üst vücut",
-                            slots: [.hinge, .horizontalPush, .verticalPull, .squat, .rearDelt, .bicepsCurl, .tricepsExtension])
+                DayTemplate(kind: .fullBodyA, slots: [.squat, .horizontalPush, .horizontalPull, .hinge, .verticalPush, .bicepsCurl, .core]),
+                DayTemplate(kind: .fullBodyB, slots: [.lunge, .verticalPull, .inclinePush, .glute, .lateralRaise, .tricepsExtension, .core]),
+                DayTemplate(kind: .fullBodyC, slots: [.hinge, .horizontalPush, .verticalPull, .squat, .rearDelt, .bicepsCurl, .tricepsExtension])
             ]
         case .upperLower:
             [
-                DayTemplate(title: "Üst Vücut A", focus: "Göğüs · Sırt · Omuz · Kol",
-                            slots: [.horizontalPush, .horizontalPull, .verticalPush, .verticalPull, .lateralRaise, .bicepsCurl, .tricepsExtension]),
-                DayTemplate(title: "Alt Vücut A", focus: "Ön bacak ağırlıklı",
-                            slots: [.squat, .hinge, .lunge, .calves, .core, .glute]),
-                DayTemplate(title: "Üst Vücut B", focus: "Sırt · Üst göğüs · Omuz",
-                            slots: [.verticalPull, .inclinePush, .horizontalPull, .lateralRaise, .tricepsExtension, .bicepsCurl, .rearDelt]),
-                DayTemplate(title: "Alt Vücut B", focus: "Arka bacak ve kalça ağırlıklı",
-                            slots: [.hinge, .lunge, .glute, .calves, .core, .kneeFlexion])
+                DayTemplate(kind: .upperA, slots: [.horizontalPush, .horizontalPull, .verticalPush, .verticalPull, .lateralRaise, .bicepsCurl, .tricepsExtension]),
+                DayTemplate(kind: .lowerA, slots: [.squat, .hinge, .lunge, .calves, .core, .glute]),
+                DayTemplate(kind: .upperB, slots: [.verticalPull, .inclinePush, .horizontalPull, .lateralRaise, .tricepsExtension, .bicepsCurl, .rearDelt]),
+                DayTemplate(kind: .lowerB, slots: [.hinge, .lunge, .glute, .calves, .core, .kneeFlexion])
             ]
         case .pushPullLegs:
             [
-                DayTemplate(title: "Push A", focus: "Göğüs · Omuz · Triceps",
-                            slots: [.horizontalPush, .verticalPush, .inclinePush, .lateralRaise, .tricepsExtension, .chestFly]),
-                DayTemplate(title: "Pull A", focus: "Sırt · Arka omuz · Biceps",
-                            slots: [.verticalPull, .horizontalPull, .rearDelt, .bicepsCurl, .horizontalPull, .bicepsCurl]),
-                DayTemplate(title: "Legs A", focus: "Bacak · Kalça · Karın",
-                            slots: [.squat, .hinge, .lunge, .calves, .core, .glute]),
-                DayTemplate(title: "Push B", focus: "Üst göğüs · Omuz · Triceps",
-                            slots: [.inclinePush, .verticalPush, .horizontalPush, .lateralRaise, .tricepsExtension, .chestFly]),
-                DayTemplate(title: "Pull B", focus: "Sırt · Biceps",
-                            slots: [.horizontalPull, .verticalPull, .bicepsCurl, .rearDelt, .verticalPull, .bicepsCurl]),
-                DayTemplate(title: "Legs B", focus: "Arka bacak · Kalça",
-                            slots: [.hinge, .lunge, .glute, .calves, .core, .squat])
+                DayTemplate(kind: .pushA, slots: [.horizontalPush, .verticalPush, .inclinePush, .lateralRaise, .tricepsExtension, .chestFly]),
+                DayTemplate(kind: .pullA, slots: [.verticalPull, .horizontalPull, .rearDelt, .bicepsCurl, .horizontalPull, .bicepsCurl]),
+                DayTemplate(kind: .legsA, slots: [.squat, .hinge, .lunge, .calves, .core, .glute]),
+                DayTemplate(kind: .pushB, slots: [.inclinePush, .verticalPush, .horizontalPush, .lateralRaise, .tricepsExtension, .chestFly]),
+                DayTemplate(kind: .pullB, slots: [.horizontalPull, .verticalPull, .bicepsCurl, .rearDelt, .verticalPull, .bicepsCurl]),
+                DayTemplate(kind: .legsB, slots: [.hinge, .lunge, .glute, .calves, .core, .squat])
             ]
         }
     }

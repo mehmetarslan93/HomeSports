@@ -16,8 +16,7 @@ struct ActiveWorkoutView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
-                    ProgressView(value: viewModel.progress)
-                        .tint(Theme.success)
+                    WorkoutProgressBar(progress: viewModel.progress)
                     exerciseHeader
                     setList
                 }
@@ -33,7 +32,7 @@ struct ActiveWorkoutView: View {
                     } label: {
                         Image(systemName: "chevron.down")
                     }
-                    .accessibilityLabel("Küçült")
+                    .accessibilityLabel(L("Küçült", "Minimize"))
                 }
                 ToolbarItem(placement: .principal) {
                     Text(viewModel.session.startedAt, style: .timer)
@@ -41,26 +40,28 @@ struct ActiveWorkoutView: View {
                         .monospacedDigit()
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Bitir") { showFinishDialog = true }
+                    Button(L("Bitir", "Finish")) { showFinishDialog = true }
                         .fontWeight(.bold)
                 }
             }
-            .confirmationDialog("Antrenmanı bitir?", isPresented: $showFinishDialog, titleVisibility: .visible) {
-                Button("Kaydet ve Bitir") { finish() }
-                Button("Kaydetmeden Sil", role: .destructive) { router.discard(viewModel.session) }
-                Button("Devam Et", role: .cancel) {}
+            .confirmationDialog(L("Antrenmanı bitir?", "Finish workout?"), isPresented: $showFinishDialog, titleVisibility: .visible) {
+                Button(L("Kaydet ve Bitir", "Save and Finish")) { finish() }
+                Button(L("Kaydetmeden Sil", "Discard Without Saving"), role: .destructive) { router.discard(viewModel.session) }
+                Button(L("Devam Et", "Keep Going"), role: .cancel) {}
             } message: {
-                Text("\(viewModel.session.completedSetCount)/\(viewModel.session.totalSetCount) set tamamlandı.")
+                Text(L("\(viewModel.session.completedSetCount)/\(viewModel.session.totalSetCount) set tamamlandı.",
+                       "\(viewModel.session.completedSetCount)/\(viewModel.session.totalSetCount) sets completed."))
             }
             .sheet(item: $detailExercise) { exercise in
                 NavigationStack {
                     ExerciseDetailView(exercise: exercise)
                         .toolbar {
                             ToolbarItem(placement: .confirmationAction) {
-                                Button("Kapat") { detailExercise = nil }
+                                Button(L("Kapat", "Close")) { detailExercise = nil }
                             }
                         }
                 }
+                .environment(\.locale, L10n.locale)
             }
         }
         .sensoryFeedback(.success, trigger: viewModel.completedTick)
@@ -98,10 +99,8 @@ struct ActiveWorkoutView: View {
                         viewModel.goToExercise(viewModel.exerciseIndex - 1)
                     }
                     VStack(spacing: 4) {
-                        Text("HAREKET \(viewModel.exerciseIndex + 1)/\(viewModel.exercises.count)")
-                            .font(.caption.weight(.bold))
-                            .foregroundStyle(Theme.accent)
-                        Text(exercise.exerciseName)
+                        Eyebrow(text: "\(L("HAREKET", "EXERCISE")) \(viewModel.exerciseIndex + 1)/\(viewModel.exercises.count)")
+                        Text(exercise.displayName)
                             .font(.title2.bold())
                             .multilineTextAlignment(.center)
                             .minimumScaleFactor(0.7)
@@ -114,19 +113,20 @@ struct ActiveWorkoutView: View {
                 }
 
                 HStack {
-                    Label("\(exercise.repsMin)–\(exercise.repsMax) tekrar", systemImage: "target")
+                    Label("\(exercise.repsMin)–\(exercise.repsMax) \(L("tekrar", "reps"))", systemImage: "target")
                     Spacer()
-                    Label("\(exercise.restSeconds) sn dinlenme", systemImage: "timer")
+                    Label("\(exercise.restSeconds) \(L("sn dinlenme", "s rest"))", systemImage: "timer")
                 }
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
                 if let previous = exercise.previousSummary {
-                    Label("Geçen sefer: \(previous)", systemImage: "clock.arrow.circlepath")
+                    Label("\(L("Geçen sefer", "Last time")): \(previous)", systemImage: "clock.arrow.circlepath")
                         .font(.subheadline)
                 }
                 if exercise.suggestIncrease {
-                    Label("Tüm setlerde üst sınıra ulaştın: ağırlığı artır ya da hareketi zorlaştır.",
+                    Label(L("Tüm setlerde üst sınıra ulaştın: ağırlığı artır ya da hareketi zorlaştır.",
+                            "You hit the top of the range on every set: add weight or make the exercise harder."),
                           systemImage: "arrow.up.circle.fill")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Theme.success)
@@ -136,10 +136,10 @@ struct ActiveWorkoutView: View {
                     Button {
                         detailExercise = catalogExercise
                     } label: {
-                        Label("Nasıl yapılır?", systemImage: "info.circle")
-                            .frame(maxWidth: .infinity, minHeight: 44)
+                        Label(L("Nasıl yapılır? · Simülasyon", "How to · Simulation"),
+                              systemImage: "figure.strengthtraining.functional")
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(SecondaryButtonStyle(minHeight: 46))
                 }
             }
             .card()
@@ -150,10 +150,11 @@ struct ActiveWorkoutView: View {
         Button(action: action) {
             Image(systemName: icon)
                 .font(.title3.bold())
+                .foregroundStyle(Theme.accent)
                 .frame(width: 48, height: 48)
-                .background(Color(.tertiarySystemFill), in: Circle())
+                .background(Theme.accent.opacity(0.14), in: Circle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressableStyle())
         .disabled(!enabled)
         .opacity(enabled ? 1 : 0.3)
     }
@@ -168,16 +169,15 @@ struct ActiveWorkoutView: View {
                 } label: {
                     SetRow(index: index, set: set, isSelected: index == viewModel.selectedSetIndex)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(PressableStyle())
             }
 
             Button {
                 viewModel.addSet()
             } label: {
-                Label("Set ekle", systemImage: "plus")
-                    .frame(maxWidth: .infinity, minHeight: 48)
+                Label(L("Set ekle", "Add set"), systemImage: "plus")
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(SecondaryButtonStyle(minHeight: 48))
         }
     }
 
@@ -201,20 +201,31 @@ struct ActiveWorkoutView: View {
                     onPlus: { viewModel.adjustWeight(by: viewModel.weightStep) }
                 )
                 BigStepper(
-                    title: "TEKRAR",
+                    title: L("TEKRAR", "REPS"),
                     value: "\(set.reps)",
                     onMinus: { viewModel.adjustReps(by: -1) },
                     onPlus: { viewModel.adjustReps(by: 1) }
                 )
 
                 if viewModel.isEverythingDone && set.isCompleted {
-                    Button("ANTRENMANI BİTİR") { finish() }
-                        .buttonStyle(PrimaryButtonStyle(color: Theme.success))
-                } else {
-                    Button(set.isCompleted ? "SETİ GERİ AL" : "SET \(viewModel.selectedSetIndex + 1) TAMAM") {
-                        viewModel.toggleSelectedSet()
+                    Button {
+                        finish()
+                    } label: {
+                        Label(L("ANTRENMANI BİTİR", "FINISH WORKOUT"), systemImage: "flag.checkered")
                     }
-                    .buttonStyle(PrimaryButtonStyle(color: set.isCompleted ? .gray : Theme.accent))
+                    .buttonStyle(PrimaryButtonStyle(kind: .success))
+                } else {
+                    Button {
+                        viewModel.toggleSelectedSet()
+                    } label: {
+                        if set.isCompleted {
+                            Label(L("SETİ GERİ AL", "UNDO SET"), systemImage: "arrow.uturn.backward")
+                        } else {
+                            Label(L("SET \(viewModel.selectedSetIndex + 1) TAMAM", "SET \(viewModel.selectedSetIndex + 1) DONE"),
+                                  systemImage: "checkmark")
+                        }
+                    }
+                    .buttonStyle(PrimaryButtonStyle(kind: set.isCompleted ? .neutral : .accent))
                 }
             }
         }
@@ -227,6 +238,26 @@ struct ActiveWorkoutView: View {
 
 // MARK: - Bileşenler
 
+private struct WorkoutProgressBar: View {
+    let progress: Double
+
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Theme.inset)
+                Capsule()
+                    .fill(Theme.successGradient)
+                    .frame(width: max(8, proxy.size.width * min(max(progress, 0), 1)))
+                    .animation(.spring(response: 0.4, dampingFraction: 0.8), value: progress)
+            }
+        }
+        .frame(height: 8)
+        .accessibilityElement()
+        .accessibilityLabel(L("Antrenman ilerlemesi", "Workout progress"))
+        .accessibilityValue("\(Int(progress * 100))%")
+    }
+}
+
 private struct SetRow: View {
     let index: Int
     let set: LoggedSet
@@ -237,7 +268,7 @@ private struct SetRow: View {
             Text("Set \(index + 1)")
                 .font(.headline)
             Spacer()
-            Text(set.weight > 0 ? "\(set.weight.kgText) kg × \(set.reps)" : "\(set.reps) tekrar")
+            Text(SetFormat.text(weight: set.weight, reps: set.reps))
                 .font(.title3.weight(.semibold))
                 .monospacedDigit()
                 .foregroundStyle(set.isCompleted ? .primary : .secondary)
@@ -250,7 +281,7 @@ private struct SetRow: View {
         .background(Theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(isSelected ? Theme.accent : .clear, lineWidth: 2)
+                .strokeBorder(isSelected ? AnyShapeStyle(Theme.accentGradient) : AnyShapeStyle(Color.clear), lineWidth: 2)
         }
         .contentShape(Rectangle())
     }
@@ -287,12 +318,17 @@ private struct BigStepper: View {
         Button(action: action) {
             Image(systemName: icon)
                 .font(.title.bold())
+                .foregroundStyle(Theme.accent)
                 .frame(width: 84, height: 64)
-                .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .background(Theme.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .strokeBorder(Theme.accent.opacity(0.35), lineWidth: 1)
+                }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressableStyle())
         .buttonRepeatBehavior(.enabled)
-        .accessibilityLabel(icon == "plus" ? "\(title) artır" : "\(title) azalt")
+        .accessibilityLabel(icon == "plus" ? L("\(title) artır", "Increase \(title)") : L("\(title) azalt", "Decrease \(title)"))
     }
 }
 
@@ -304,22 +340,24 @@ private struct RestTimerBar: View {
     var body: some View {
         VStack(spacing: 8) {
             HStack {
-                Label("Dinlenme", systemImage: "timer")
+                Label(L("Dinlenme", "Rest"), systemImage: "timer")
                     .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.calm)
                 Text(timerInterval: range, countsDown: true)
                     .font(.title2.weight(.heavy))
                     .monospacedDigit()
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Button("+15 sn", action: onExtend)
-                    .buttonStyle(.bordered)
-                Button("Geç", action: onSkip)
-                    .buttonStyle(.borderedProminent)
+                Button(L("+15 sn", "+15 s"), action: onExtend)
+                    .buttonStyle(PillButtonStyle())
+                Button(L("Geç", "Skip"), action: onSkip)
+                    .buttonStyle(PillButtonStyle(filled: true))
             }
             ProgressView(timerInterval: range, countsDown: true) {
                 EmptyView()
             } currentValueLabel: {
                 EmptyView()
             }
+            .tint(Theme.calm)
         }
         .padding(12)
         .background(Theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))

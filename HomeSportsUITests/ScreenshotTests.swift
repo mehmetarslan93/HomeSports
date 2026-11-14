@@ -11,6 +11,8 @@ final class ScreenshotTests: XCTestCase {
         try FileManager.default.createDirectory(at: outputDirectory, withIntermediateDirectories: true)
         XCUIDevice.shared.appearance = .dark
         app = XCUIApplication()
+        // Simülatörün dili ne olursa olsun akış Türkçe başlar; sonda uygulama içinden İngilizceye geçilir.
+        app.launchArguments += ["-appLanguage", "tr"]
         app.launch()
     }
 
@@ -59,6 +61,42 @@ final class ScreenshotTests: XCTestCase {
 
         app.tabBars.buttons["Kütüphane"].tap()
         shot("10-kutuphane")
+
+        // 6) Antrenmanı bitir ki ilerleme ekranında gerçek veri olsun
+        app.tabBars.buttons["Ana Sayfa"].tap()
+        button("DEVAM ET").tap()
+        XCTAssertTrue(app.buttons["Bitir"].waitForExistence(timeout: 10))
+        button("TAMAM").tap()
+        button("TAMAM").tap()
+        app.buttons["Bitir"].tap()
+        XCTAssertTrue(app.buttons["Kaydet ve Bitir"].waitForExistence(timeout: 5))
+        app.buttons["Kaydet ve Bitir"].tap()
+
+        // 7) İlerleme ve simülatör
+        XCTAssertTrue(app.tabBars.buttons["İlerleme"].waitForExistence(timeout: 10))
+        app.tabBars.buttons["İlerleme"].tap()
+        shot("11-ilerleme")
+        app.swipeUp()
+        shot("12-ilerleme-kas-dengesi")
+        app.swipeDown()
+        button("SİMÜLASYONU AÇ").tap()
+        shot("13-ilerleme-simulatoru")
+        app.swipeUp()
+        shot("14-simulator-varsayimlar")
+
+        // 8) Dil değişimi
+        app.tabBars.buttons["Ana Sayfa"].tap()
+        shot("15-dashboard-tamamlandi")
+        app.buttons["Ayarlar"].tap()
+        XCTAssertTrue(button("English").waitForExistence(timeout: 5))
+        shot("16-ayarlar")
+        button("English").tap()
+        shot("17-settings-english")
+        app.buttons["Close"].tap()
+        XCTAssertTrue(app.tabBars.buttons["Home"].waitForExistence(timeout: 5))
+        shot("18-dashboard-english")
+        app.tabBars.buttons["Library"].tap()
+        shot("19-library-english")
     }
 
     // MARK: Yardımcılar

@@ -5,13 +5,16 @@ struct RootView: View {
     @Query private var programs: [WorkoutProgram]
 
     var body: some View {
-        if programs.isEmpty {
-            NavigationStack {
-                ProgramBuilderView(isOnboarding: true)
+        Group {
+            if programs.isEmpty {
+                NavigationStack {
+                    ProgramBuilderView(isOnboarding: true)
+                }
+            } else {
+                MainTabView()
             }
-        } else {
-            MainTabView()
         }
+        .environment(\.locale, L10n.locale)
     }
 }
 
@@ -24,13 +27,15 @@ struct MainTabView: View {
 
         TabView {
             DashboardView()
-                .tabItem { Label("Ana Sayfa", systemImage: "house.fill") }
+                .tabItem { Label(L("Ana Sayfa", "Home"), systemImage: "house.fill") }
             ProgramView()
-                .tabItem { Label("Program", systemImage: "list.bullet.clipboard.fill") }
+                .tabItem { Label(L("Program", "Program"), systemImage: "list.bullet.clipboard.fill") }
             ExerciseLibraryView()
-                .tabItem { Label("Kütüphane", systemImage: "books.vertical.fill") }
+                .tabItem { Label(L("Kütüphane", "Library"), systemImage: "books.vertical.fill") }
+            InsightsView()
+                .tabItem { Label(L("İlerleme", "Progress"), systemImage: "chart.line.uptrend.xyaxis") }
             HistoryView()
-                .tabItem { Label("Geçmiş", systemImage: "clock.arrow.circlepath") }
+                .tabItem { Label(L("Geçmiş", "History"), systemImage: "clock.arrow.circlepath") }
         }
         .fullScreenCover(
             item: $router.activeSession,
@@ -38,6 +43,7 @@ struct MainTabView: View {
         ) { session in
             ActiveWorkoutView(session: session, context: context)
                 .environment(router)
+                .environment(\.locale, L10n.locale)
                 .tint(Theme.accent)
         }
     }

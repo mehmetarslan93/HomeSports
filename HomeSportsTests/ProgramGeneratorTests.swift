@@ -66,6 +66,16 @@ final class ProgramGeneratorTests: XCTestCase {
         XCTAssertEqual(generator.generate(req), generator.generate(req))
     }
 
+    func testProgramNameFollowsSelectedLanguage() {
+        let blueprint = generator.generate(request(days: 4, split: .upperLower))
+        LanguageStore.shared.select(.tr)
+        XCTAssertEqual(blueprint.name, "Üst / Alt Vücut · 4 gün")
+        XCTAssertEqual(blueprint.days.first?.title, "Üst Vücut A")
+        LanguageStore.shared.select(.en)
+        XCTAssertEqual(blueprint.name, "Upper / Lower · 4 days")
+        XCTAssertEqual(blueprint.days.first?.title, "Upper Body A")
+    }
+
     func testRecommendedSplit() {
         XCTAssertEqual(SplitType.recommended(daysPerWeek: 3), .fullBody)
         XCTAssertEqual(SplitType.recommended(daysPerWeek: 4), .upperLower)

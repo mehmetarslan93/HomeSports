@@ -7,6 +7,7 @@ struct DashboardView: View {
     @Query(sort: \WorkoutProgram.createdAt, order: .reverse) private var programs: [WorkoutProgram]
     @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
     @State private var viewModel = DashboardViewModel()
+    @State private var showSettings = false
 
     private var unfinished: WorkoutSession? { sessions.first { !$0.isFinished } }
     private var finished: [WorkoutSession] { sessions.filter(\.isFinished) }
@@ -28,7 +29,21 @@ struct DashboardView: View {
                 .padding()
             }
             .background(Theme.background)
-            .navigationTitle("Bugün")
+            .navigationTitle(L("Bugün", "Today"))
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gearshape.fill")
+                    }
+                    .accessibilityLabel(L("Ayarlar", "Settings"))
+                }
+            }
+            .sheet(isPresented: $showSettings) {
+                SettingsView()
+                    .environment(\.locale, L10n.locale)
+            }
         }
     }
 
@@ -36,12 +51,10 @@ struct DashboardView: View {
 
     private func nextWorkoutCard(_ day: ProgramDay, program: WorkoutProgram) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("SIRADAKİ ANTRENMAN")
-                .font(.caption.weight(.bold))
-                .foregroundStyle(Theme.accent)
+            Eyebrow(text: L("SIRADAKİ ANTRENMAN", "NEXT WORKOUT"))
             VStack(alignment: .leading, spacing: 4) {
-                Text(day.title).font(.title.bold())
-                Text("\(day.focus) · \(program.name)")
+                Text(day.displayTitle).font(.title.bold())
+                Text("\(day.displayFocus) · \(program.displayName)")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -62,53 +75,63 @@ struct DashboardView: View {
             Button {
                 router.start(day: day, in: context)
             } label: {
-                Label("ANTRENMANI BAŞLAT", systemImage: "play.fill")
+                Label(L("ANTRENMANI BAŞLAT", "START WORKOUT"), systemImage: "play.fill")
             }
             .buttonStyle(PrimaryButtonStyle())
         }
-        .card()
+        .heroCard()
     }
 
     private func resumeCard(_ session: WorkoutSession) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("DEVAM EDEN ANTRENMAN")
-                .font(.caption.weight(.bold))
-                .foregroundStyle(Theme.accent)
-            Text(session.title).font(.title.bold())
-            Text("\(session.completedSetCount)/\(session.totalSetCount) set tamamlandı")
+            Eyebrow(text: L("DEVAM EDEN ANTRENMAN", "WORKOUT IN PROGRESS"))
+            Text(session.displayTitle).font(.title.bold())
+            Text(L("\(session.completedSetCount)/\(session.totalSetCount) set tamamlandı",
+                   "\(session.completedSetCount)/\(session.totalSetCount) sets completed"))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
             Button {
                 router.resume(session)
             } label: {
-                Label("DEVAM ET", systemImage: "play.fill")
+                Label(L("DEVAM ET", "RESUME"), systemImage: "play.fill")
             }
             .buttonStyle(PrimaryButtonStyle())
 
-            Button("Bu antrenmanı sil", role: .destructive) {
+            Button(L("Bu antrenmanı sil", "Delete this workout"), role: .destructive) {
                 context.delete(session)
                 try? context.save()
             }
             .font(.subheadline)
             .frame(maxWidth: .infinity)
         }
-        .card()
+        .heroCard()
     }
 
     private func weekCard(_ summary: WeeklySummary) -> some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Bu Hafta").font(.headline)
+            HStack {
+                Text(L("Bu Hafta", "This Week")).font(.headline)
+                Spacer()
+                if summary.weekStreak > 1 {
+                    Label(L("\(summary.weekStreak) hafta seri", "\(summary.weekStreak)-week streak"), systemImage: "flame.fill")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(Theme.accentGradient, in: Capsule())
+                }
+            }
 
             HStack {
                 ForEach(summary.days) { day in
                     VStack(spacing: 6) {
                         Text(day.label)
                             .font(.caption)
-                            .foregroundStyle(day.isToday ? Theme.accent : .secondary)
+                            .foregroundStyle(day.isToday ? Theme.accent : Color.secondary)
                         Circle()
-                            .fill(day.isDone ? Theme.success : Color(.tertiarySystemFill))
-                            .frame(width: 30, height: 30)
+                            .fill(day.isDone ? AnyShapeStyle(Theme.successGradient) : AnyShapeStyle(Theme.inset))
+                            .frame(width: 32, height: 32)
                             .overlay {
                                 if day.isDone {
                                     Image(systemName: "checkmark")
@@ -127,9 +150,9 @@ struct DashboardView: View {
             }
 
             HStack {
-                StatView(value: "\(summary.workoutCount)", label: "Antrenman")
-                StatView(value: "\(summary.totalSets)", label: "Set")
-                StatView(value: summary.totalVolume.kgText, label: "Hacim (kg)")
+                StatView(value: "\(summary.workoutCount)", label: L("Antrenman", "Workouts"))
+                StatView(value: "\(summary.totalSets)", label: L("Set", "Sets"))
+                StatView(value: summary.totalVolume.kgText, label: L("Hacim (kg)", "Volume (kg)"))
             }
         }
         .card()
@@ -137,9 +160,10 @@ struct DashboardView: View {
 
     private var recentCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Son Antrenmanlar").font(.headline)
+            Text(L("Son Antrenmanlar", "Recent Workouts")).font(.headline)
             if finished.isEmpty {
-                Text("Henüz tamamlanmış antrenman yok. İlkini bugün yap!")
+                Text(L("Henüz tamamlanmış antrenman yok. İlkini bugün yap!",
+                       "No completed workouts yet. Do your first one today!"))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else {

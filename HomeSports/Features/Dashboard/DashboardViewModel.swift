@@ -13,6 +13,8 @@ struct WeeklySummary {
     let totalVolume: Double
     let totalSets: Int
     let days: [WeekDay]
+    /// En az bir antrenman yapılan kesintisiz hafta sayısı.
+    let weekStreak: Int
 }
 
 @MainActor
@@ -38,7 +40,7 @@ final class DashboardViewModel {
 
     func weeklySummary(sessions: [WorkoutSession], now: Date = .now) -> WeeklySummary {
         guard let week = calendar.dateInterval(of: .weekOfYear, for: now) else {
-            return WeeklySummary(workoutCount: 0, totalVolume: 0, totalSets: 0, days: [])
+            return WeeklySummary(workoutCount: 0, totalVolume: 0, totalSets: 0, days: [], weekStreak: 0)
         }
         let thisWeek = sessions.filter { $0.isFinished && week.contains($0.startedAt) }
 
@@ -46,7 +48,7 @@ final class DashboardViewModel {
             guard let date = calendar.date(byAdding: .day, value: offset, to: week.start) else { return nil }
             return WeekDay(
                 id: offset,
-                label: date.formatted(.dateTime.weekday(.narrow)),
+                label: date.formatted(.dateTime.weekday(.narrow).locale(L10n.locale)),
                 isDone: thisWeek.contains { calendar.isDate($0.startedAt, inSameDayAs: date) },
                 isToday: calendar.isDate(date, inSameDayAs: now)
             )
@@ -56,7 +58,10 @@ final class DashboardViewModel {
             workoutCount: thisWeek.count,
             totalVolume: thisWeek.reduce(0) { $0 + $1.totalVolume },
             totalSets: thisWeek.reduce(0) { $0 + $1.completedSetCount },
-            days: days
+            days: days,
+            weekStreak: ProgressAnalytics.weekStreak(
+                dates: sessions.filter(\.isFinished).map(\.startedAt), now: now, calendar: calendar
+            )
         )
     }
 }

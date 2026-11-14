@@ -17,10 +17,14 @@ struct ProgramBuilderView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 if isOnboarding {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Hoş geldin 👋").font(.largeTitle.bold())
-                        Text("Birkaç soruyla sana uygun programı hazırlayalım.")
-                            .foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 14) {
+                        LanguagePicker()
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(L("Hoş geldin 👋", "Welcome 👋")).font(.largeTitle.bold())
+                            Text(L("Birkaç soruyla sana uygun programı hazırlayalım.",
+                                   "A few questions and your program is ready."))
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
 
@@ -33,29 +37,32 @@ struct ProgramBuilderView: View {
             .padding()
         }
         .background(Theme.background)
-        .navigationTitle(isOnboarding ? "" : "Program Oluştur")
+        .navigationTitle(isOnboarding ? "" : L("Program Oluştur", "Build Program"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if !isOnboarding {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Vazgeç") { dismiss() }
+                    Button(L("Vazgeç", "Cancel")) { dismiss() }
                 }
             }
         }
         .safeAreaInset(edge: .bottom) {
-            Button(isOnboarding ? "PROGRAMI OLUŞTUR" : "PROGRAMI DEĞİŞTİR") {
+            Button {
                 if viewModel.save(in: context), !isOnboarding { dismiss() }
+            } label: {
+                Label(isOnboarding ? L("PROGRAMI OLUŞTUR", "CREATE PROGRAM") : L("PROGRAMI DEĞİŞTİR", "REPLACE PROGRAM"),
+                      systemImage: "sparkles")
             }
             .buttonStyle(PrimaryButtonStyle())
             .disabled(blueprint.days.allSatisfy(\.exercises.isEmpty))
             .padding()
             .background(.ultraThinMaterial)
         }
-        .alert("Hata", isPresented: Binding(
+        .alert(L("Hata", "Error"), isPresented: Binding(
             get: { viewModel.errorMessage != nil },
             set: { if !$0 { viewModel.errorMessage = nil } }
         )) {
-            Button("Tamam", role: .cancel) {}
+            Button(L("Tamam", "OK"), role: .cancel) {}
         } message: {
             Text(viewModel.errorMessage ?? "")
         }
@@ -65,7 +72,7 @@ struct ProgramBuilderView: View {
     // MARK: Bölümler
 
     private var locationSection: some View {
-        section("Nerede çalışacaksın?") {
+        section(L("Nerede çalışacaksın?", "Where will you train?")) {
             HStack(spacing: 12) {
                 ForEach(TrainingLocation.allCases) { location in
                     SelectableTile(
@@ -81,7 +88,7 @@ struct ProgramBuilderView: View {
     }
 
     private var equipmentSection: some View {
-        section("Evde hangi ekipmanların var?") {
+        section(L("Evde hangi ekipmanların var?", "What equipment do you have at home?")) {
             LazyVGrid(columns: columns, spacing: 12) {
                 ForEach(Equipment.homeSelectable) { item in
                     SelectableTile(
@@ -94,51 +101,51 @@ struct ProgramBuilderView: View {
                 }
             }
             Text(viewModel.isBodyweightOnly
-                 ? "Hiçbir şey seçmedin: program sadece vücut ağırlığı hareketlerinden oluşacak."
-                 : "Seçmediğin ekipmanı gerektiren hiçbir hareket önerilmez.")
+                 ? L("Hiçbir şey seçmedin: program sadece vücut ağırlığı hareketlerinden oluşacak.",
+                     "Nothing selected: the program will use bodyweight exercises only.")
+                 : L("Seçmediğin ekipmanı gerektiren hiçbir hareket önerilmez.",
+                     "No exercise that needs equipment you didn't select will be suggested."))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
     }
 
     private var levelSection: some View {
-        section("Seviyen") {
-            Picker("Seviye", selection: $viewModel.level) {
-                ForEach(ExperienceLevel.allCases) { Text($0.title).tag($0) }
-            }
-            .pickerStyle(.segmented)
+        section(L("Seviyen", "Your level")) {
+            ChipPicker<ExperienceLevel>(
+                options: ExperienceLevel.allCases.map { ChipPicker<ExperienceLevel>.Option(value: $0, title: $0.title) },
+                selection: $viewModel.level
+            )
         }
     }
 
     private var frequencySection: some View {
-        section("Haftada kaç gün?") {
-            HStack {
-                Text("\(viewModel.daysPerWeek) gün")
-                    .font(.title2.bold())
-                    .monospacedDigit()
-                Spacer()
-                Stepper("Gün sayısı", value: $viewModel.daysPerWeek, in: 2...6)
-                    .labelsHidden()
-            }
-            .card()
+        section(L("Haftada kaç gün?", "How many days a week?")) {
+            ChipPicker<Int>(
+                options: (2...6).map { ChipPicker<Int>.Option(value: $0, title: "\($0)") },
+                selection: $viewModel.daysPerWeek
+            )
+            .accessibilityLabel(L("Gün sayısı", "Number of days"))
 
-            Picker("Bölünme", selection: $viewModel.splitOverride) {
-                Text("Otomatik").tag(SplitType?.none)
-                ForEach(SplitType.allCases) { Text($0.shortTitle).tag(SplitType?.some($0)) }
-            }
-            .pickerStyle(.segmented)
+            Text(L("Bölünme", "Split")).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+            ChipPicker<SplitType?>(
+                options: [ChipPicker<SplitType?>.Option(value: nil, title: L("Otomatik", "Auto"))]
+                    + SplitType.allCases.map { ChipPicker<SplitType?>.Option(value: $0, title: $0.shortTitle) },
+                selection: $viewModel.splitOverride
+            )
 
-            Text("Önerilen: \(viewModel.recommendedSplit.title) — her kas grubu haftada yaklaşık 2 kez çalışır.")
+            Text(L("Önerilen: \(viewModel.recommendedSplit.title) — her kas grubu haftada yaklaşık 2 kez çalışır.",
+                   "Recommended: \(viewModel.recommendedSplit.title) — each muscle group is trained about twice a week."))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
     }
 
     private func previewSection(_ blueprint: ProgramBlueprint) -> some View {
-        section("Önizleme · \(blueprint.name)") {
+        section("\(L("Önizleme", "Preview")) · \(blueprint.name)") {
             ForEach(Array(blueprint.days.enumerated()), id: \.offset) { index, day in
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Gün \(index + 1) · \(day.title)").font(.headline)
+                    Text("\(L("Gün", "Day")) \(index + 1) · \(day.title)").font(.headline)
                     Text(day.focus).font(.subheadline).foregroundStyle(.secondary)
                     Divider()
                     ForEach(day.exercises, id: \.exercise.id) { item in
@@ -157,7 +164,8 @@ struct ProgramBuilderView: View {
 
             if !blueprint.unfilledPatterns.isEmpty {
                 Label(
-                    "Mevcut ekipmanla şu kalıplar için hareket bulunamadı: "
+                    L("Mevcut ekipmanla şu kalıplar için hareket bulunamadı: ",
+                      "No exercise found for these patterns with your equipment: ")
                         + blueprint.unfilledPatterns.map(\.title).joined(separator: ", "),
                     systemImage: "exclamationmark.triangle.fill"
                 )
@@ -165,7 +173,8 @@ struct ProgramBuilderView: View {
                 .foregroundStyle(.orange)
             }
 
-            Text("İpucu: Ağırlığın hafif kalıyorsa önce tekrarın üst sınırına çık, sonra inişi 3–4 saniyeye yavaşlat ve tek taraflı varyasyonlara geç. Her seti tükenişe 1–2 tekrar kala bitir.")
+            Text(L("İpucu: Ağırlığın hafif kalıyorsa önce tekrarın üst sınırına çık, sonra inişi 3–4 saniyeye yavaşlat ve tek taraflı varyasyonlara geç. Her seti tükenişe 1–2 tekrar kala bitir.",
+                   "Tip: If your weights feel light, first reach the top of the rep range, then slow the lowering phase to 3–4 seconds and move to single-limb variations. End each set 1–2 reps short of failure."))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
@@ -186,24 +195,45 @@ private struct SelectableTile: View {
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
+        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+
+        Button {
+            withAnimation(.spring(response: 0.28, dampingFraction: 0.7)) { action() }
+        } label: {
             VStack(spacing: 8) {
-                Image(systemName: icon).font(.title2)
+                Image(systemName: icon)
+                    .font(.title2)
+                    .symbolEffect(.bounce, value: isSelected)
                 Text(title)
                     .font(.subheadline.weight(.semibold))
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .minimumScaleFactor(0.8)
             }
-            .frame(maxWidth: .infinity, minHeight: 84)
+            .frame(maxWidth: .infinity, minHeight: 88)
             .padding(8)
-            .foregroundStyle(isSelected ? .white : .primary)
-            .background(
-                isSelected ? Theme.accent : Theme.card,
-                in: RoundedRectangle(cornerRadius: 16, style: .continuous)
-            )
+            .foregroundStyle(isSelected ? Color.white : Color.primary)
+            .background {
+                if isSelected {
+                    shape.fill(Theme.accentGradient)
+                        .shadow(color: Theme.accentSecondary.opacity(0.35), radius: 10, y: 5)
+                } else {
+                    shape.fill(Theme.card)
+                }
+            }
+            .overlay(alignment: .topTrailing) {
+                if isSelected {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .padding(8)
+                        .transition(.scale.combined(with: .opacity))
+                }
+            }
+            .overlay { shape.strokeBorder(Color.primary.opacity(isSelected ? 0 : 0.08), lineWidth: 1) }
+            .contentShape(shape)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressableStyle())
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

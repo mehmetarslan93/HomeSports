@@ -52,6 +52,8 @@ final class WorkoutProgram {
     }
 
     var split: SplitType { SplitType(rawValue: splitRaw) ?? .fullBody }
+    /// Seçili dilde program adı (kayıtlı `name` yalnızca oluşturulduğu andaki dildedir).
+    var displayName: String { split.programName(dayCount: days.count) }
     var sortedDays: [ProgramDay] { days.sorted { $0.order < $1.order } }
 }
 
@@ -60,15 +62,21 @@ final class ProgramDay {
     var title: String
     var focus: String
     var order: Int
+    /// `DayTemplateKind` ham değeri; başlık ve odak metni bundan seçili dilde üretilir.
+    var templateKey: String = ""
     var program: WorkoutProgram?
     @Relationship(deleteRule: .cascade, inverse: \PlannedExercise.day)
     var exercises: [PlannedExercise] = []
 
-    init(title: String, focus: String, order: Int) {
+    init(title: String, focus: String, order: Int, templateKey: String = "") {
         self.title = title
         self.focus = focus
         self.order = order
+        self.templateKey = templateKey
     }
+
+    var displayTitle: String { DayTemplateKind(rawValue: templateKey)?.title ?? title }
+    var displayFocus: String { DayTemplateKind(rawValue: templateKey)?.focus ?? focus }
 
     var sortedExercises: [PlannedExercise] { exercises.sorted { $0.order < $1.order } }
 }
@@ -93,7 +101,7 @@ final class PlannedExercise {
     }
 
     var exercise: Exercise? { ExerciseCatalog.exercise(id: exerciseID) }
-    var prescriptionText: String { "\(targetSets) set × \(repsMin)–\(repsMax)" }
+    var prescriptionText: String { "\(targetSets) \(L("set", "sets")) × \(repsMin)–\(repsMax)" }
 }
 
 // MARK: - Antrenman kaydı (log)
@@ -105,15 +113,19 @@ final class WorkoutSession {
     var finishedAt: Date?
     var programUUID: UUID?
     var programDayOrder: Int?
+    var templateKey: String = ""
     @Relationship(deleteRule: .cascade, inverse: \LoggedExercise.session)
     var exercises: [LoggedExercise] = []
 
-    init(title: String, programUUID: UUID?, programDayOrder: Int?) {
+    init(title: String, programUUID: UUID?, programDayOrder: Int?, templateKey: String = "") {
         self.title = title
         self.startedAt = .now
         self.programUUID = programUUID
         self.programDayOrder = programDayOrder
+        self.templateKey = templateKey
     }
+
+    var displayTitle: String { DayTemplateKind(rawValue: templateKey)?.title ?? title }
 
     var isFinished: Bool { finishedAt != nil }
     var sortedExercises: [LoggedExercise] { exercises.sorted { $0.order < $1.order } }
@@ -133,7 +145,7 @@ final class LoggedExercise {
     var repsMin: Int
     var repsMax: Int
     var restSeconds: Int
-    /// Bir önceki antrenmandaki performans özeti, ör. "10 kg × 12, 11, 10".
+    /// Bir önceki antrenmandaki performans özeti (dilden bağımsız), ör. "10 kg × 12, 11, 10".
     var previousSummary: String?
     /// Önceki antrenmanda tüm setlerde üst tekrar sınırına ulaşıldıysa true (double progression).
     var suggestIncrease: Bool
@@ -152,6 +164,8 @@ final class LoggedExercise {
     }
 
     var exercise: Exercise? { ExerciseCatalog.exercise(id: exerciseID) }
+    /// Katalogda varsa seçili dildeki ad, yoksa kayıt anındaki kopya.
+    var displayName: String { exercise?.name ?? exerciseName }
     var sortedSets: [LoggedSet] { sets.sorted { $0.order < $1.order } }
     var completedSets: [LoggedSet] { sortedSets.filter(\.isCompleted) }
     var volume: Double { completedSets.reduce(0) { $0 + $1.weight * Double($1.reps) } }

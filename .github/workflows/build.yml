@@ -54,4 +54,5 @@ jobs:
             -project HomeSports.xcodeproj \
             -scheme HomeSports \
             -destination 'platform=iOS Simulator,name=iPhone 16 Pro Max' \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=NO | tee test.log
+          exit ${PIPESTATUS[0]}

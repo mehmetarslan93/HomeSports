@@ -52,7 +52,7 @@ final class ProgramBuilderViewModel {
             try ProgramRepository.replaceProgram(with: blueprint, request: request, in: context)
             return true
         } catch {
-            errorMessage = "Program kaydedilemedi: \(error.localizedDescription)"
+            errorMessage = L("Program kaydedilemedi: \(error.localizedDescription)", "Could not save the program: \(error.localizedDescription)")
             return false
         }
     }

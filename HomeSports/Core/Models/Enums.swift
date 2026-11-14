@@ -4,7 +4,7 @@ enum TrainingLocation: String, CaseIterable, Identifiable {
     case home, gym
 
     var id: String { rawValue }
-    var title: String { self == .home ? "Evde" : "Spor Salonunda" }
+    var title: String { self == .home ? L("Evde", "At Home") : L("Spor Salonunda", "At the Gym") }
     var icon: String { self == .home ? "house.fill" : "building.2.fill" }
 }
 
@@ -15,15 +15,15 @@ enum Equipment: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .dumbbells: "Dambıl"
-        case .bench: "Düz Sehpa (Bench)"
-        case .inclineBench: "Ayarlanabilir Sehpa"
-        case .pullUpBar: "Barfiks Barı"
-        case .resistanceBand: "Direnç Lastiği"
-        case .barbell: "Halter (Bar + Plaka)"
-        case .squatRack: "Squat Sehpası"
-        case .cable: "Kablo İstasyonu"
-        case .machines: "Makineler"
+        case .dumbbells: L("Dambıl", "Dumbbells")
+        case .bench: L("Düz Sehpa (Bench)", "Flat Bench")
+        case .inclineBench: L("Ayarlanabilir Sehpa", "Adjustable Bench")
+        case .pullUpBar: L("Barfiks Barı", "Pull-up Bar")
+        case .resistanceBand: L("Direnç Lastiği", "Resistance Band")
+        case .barbell: L("Halter (Bar + Plaka)", "Barbell + Plates")
+        case .squatRack: L("Squat Sehpası", "Squat Rack")
+        case .cable: L("Kablo İstasyonu", "Cable Station")
+        case .machines: L("Makineler", "Machines")
         }
     }
 
@@ -54,6 +54,11 @@ extension Set where Element == Equipment {
     init(storageString: String) {
         self = Set(storageString.split(separator: ",").compactMap { Equipment(rawValue: String($0)) })
     }
+
+    /// Liste satırlarında gösterilen özet.
+    func summaryText(separator: String = ", ") -> String {
+        isEmpty ? L("Vücut ağırlığı", "Bodyweight") : map(\.title).sorted().joined(separator: separator)
+    }
 }
 
 enum ExperienceLevel: String, CaseIterable, Identifiable {
@@ -62,9 +67,9 @@ enum ExperienceLevel: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .beginner: "Başlangıç"
-        case .intermediate: "Orta"
-        case .advanced: "İleri"
+        case .beginner: L("Başlangıç", "Beginner")
+        case .intermediate: L("Orta", "Intermediate")
+        case .advanced: L("İleri", "Advanced")
         }
     }
 }
@@ -76,16 +81,21 @@ enum SplitType: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .fullBody: "Full Body"
-        case .upperLower: "Upper / Lower"
+        case .upperLower: L("Üst / Alt Vücut", "Upper / Lower")
         case .pushPullLegs: "Push / Pull / Legs"
         }
     }
     var shortTitle: String {
         switch self {
         case .fullBody: "Full Body"
-        case .upperLower: "Üst/Alt"
+        case .upperLower: L("Üst/Alt", "Upper/Lower")
         case .pushPullLegs: "PPL"
         }
+    }
+
+    /// Program adı, ör. "Full Body · 3 gün". Kayıtlı metin yerine her seferinde seçili dilde üretilir.
+    func programName(dayCount: Int) -> String {
+        "\(title) · \(dayCount) \(L("gün", "days"))"
     }
 
     /// Her kas grubunu haftada ~2 kez çalıştıracak şekilde frekansa göre öneri.
@@ -98,22 +108,66 @@ enum SplitType: String, CaseIterable, Identifiable {
     }
 }
 
+/// Program günü şablonu. Veritabanında ham değeri saklanır; başlık ve odak metni
+/// gösterim anında seçili dile göre üretilir (dil değişince eski programlar da çevrilir).
+enum DayTemplateKind: String, CaseIterable {
+    case fullBodyA, fullBodyB, fullBodyC
+    case upperA, lowerA, upperB, lowerB
+    case pushA, pullA, legsA, pushB, pullB, legsB
+
+    var title: String {
+        switch self {
+        case .fullBodyA: "Full Body A"
+        case .fullBodyB: "Full Body B"
+        case .fullBodyC: "Full Body C"
+        case .upperA: L("Üst Vücut A", "Upper Body A")
+        case .lowerA: L("Alt Vücut A", "Lower Body A")
+        case .upperB: L("Üst Vücut B", "Upper Body B")
+        case .lowerB: L("Alt Vücut B", "Lower Body B")
+        case .pushA: "Push A"
+        case .pullA: "Pull A"
+        case .legsA: "Legs A"
+        case .pushB: "Push B"
+        case .pullB: "Pull B"
+        case .legsB: "Legs B"
+        }
+    }
+
+    var focus: String {
+        switch self {
+        case .fullBodyA: L("Squat + yatay itiş/çekiş", "Squat + horizontal push/pull")
+        case .fullBodyB: L("Tek bacak + dikey çekiş", "Single leg + vertical pull")
+        case .fullBodyC: L("Arka zincir + üst vücut", "Posterior chain + upper body")
+        case .upperA: L("Göğüs · Sırt · Omuz · Kol", "Chest · Back · Shoulders · Arms")
+        case .lowerA: L("Ön bacak ağırlıklı", "Quad focused")
+        case .upperB: L("Sırt · Üst göğüs · Omuz", "Back · Upper chest · Shoulders")
+        case .lowerB: L("Arka bacak ve kalça ağırlıklı", "Hamstring and glute focused")
+        case .pushA: L("Göğüs · Omuz · Triceps", "Chest · Shoulders · Triceps")
+        case .pullA: L("Sırt · Arka omuz · Biceps", "Back · Rear delts · Biceps")
+        case .legsA: L("Bacak · Kalça · Karın", "Legs · Glutes · Core")
+        case .pushB: L("Üst göğüs · Omuz · Triceps", "Upper chest · Shoulders · Triceps")
+        case .pullB: L("Sırt · Biceps", "Back · Biceps")
+        case .legsB: L("Arka bacak · Kalça", "Hamstrings · Glutes")
+        }
+    }
+}
+
 enum MuscleGroup: String, CaseIterable, Identifiable {
     case chest, back, shoulders, biceps, triceps, quads, hamstrings, glutes, calves, core
 
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .chest: "Göğüs"
-        case .back: "Sırt"
-        case .shoulders: "Omuz"
+        case .chest: L("Göğüs", "Chest")
+        case .back: L("Sırt", "Back")
+        case .shoulders: L("Omuz", "Shoulders")
         case .biceps: "Biceps"
         case .triceps: "Triceps"
-        case .quads: "Ön Bacak"
-        case .hamstrings: "Arka Bacak"
-        case .glutes: "Kalça"
-        case .calves: "Baldır"
-        case .core: "Karın"
+        case .quads: L("Ön Bacak", "Quads")
+        case .hamstrings: L("Arka Bacak", "Hamstrings")
+        case .glutes: L("Kalça", "Glutes")
+        case .calves: L("Baldır", "Calves")
+        case .core: L("Karın", "Core")
         }
     }
 }
@@ -125,23 +179,23 @@ enum MovementPattern: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .horizontalPush: "Yatay itiş"
-        case .inclinePush: "Eğimli itiş"
-        case .chestFly: "Göğüs açış"
-        case .verticalPush: "Dikey itiş"
-        case .lateralRaise: "Yana açış"
+        case .horizontalPush: L("Yatay itiş", "Horizontal push")
+        case .inclinePush: L("Eğimli itiş", "Incline push")
+        case .chestFly: L("Göğüs açış", "Chest fly")
+        case .verticalPush: L("Dikey itiş", "Vertical push")
+        case .lateralRaise: L("Yana açış", "Lateral raise")
         case .tricepsExtension: "Triceps"
-        case .verticalPull: "Dikey çekiş"
-        case .horizontalPull: "Yatay çekiş"
-        case .rearDelt: "Arka omuz"
+        case .verticalPull: L("Dikey çekiş", "Vertical pull")
+        case .horizontalPull: L("Yatay çekiş", "Horizontal pull")
+        case .rearDelt: L("Arka omuz", "Rear delts")
         case .bicepsCurl: "Biceps"
         case .squat: "Squat"
-        case .lunge: "Tek bacak"
-        case .hinge: "Kalça menteşesi"
-        case .glute: "Kalça"
-        case .kneeFlexion: "Arka bacak bükme"
-        case .calves: "Baldır"
-        case .core: "Karın"
+        case .lunge: L("Tek bacak", "Single leg")
+        case .hinge: L("Kalça menteşesi", "Hip hinge")
+        case .glute: L("Kalça", "Glutes")
+        case .kneeFlexion: L("Arka bacak bükme", "Leg curl")
+        case .calves: L("Baldır", "Calves")
+        case .core: L("Karın", "Core")
         }
     }
 

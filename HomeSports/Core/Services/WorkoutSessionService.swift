@@ -16,7 +16,10 @@ struct WorkoutSessionService {
     /// Program gününden yeni bir oturum oluşturur. Oturum hemen diske yazılır;
     /// uygulama antrenman ortasında kapansa bile veri kaybolmaz.
     func start(day: ProgramDay) -> WorkoutSession {
-        let session = WorkoutSession(title: day.title, programUUID: day.program?.uuid, programDayOrder: day.order)
+        let session = WorkoutSession(
+            title: day.displayTitle, programUUID: day.program?.uuid, programDayOrder: day.order,
+            templateKey: day.templateKey
+        )
         context.insert(session)
 
         for planned in day.sortedExercises {
@@ -24,7 +27,7 @@ struct WorkoutSessionService {
 
             let logged = LoggedExercise(
                 exerciseID: planned.exerciseID,
-                exerciseName: planned.exercise?.name ?? "Bilinmeyen hareket",
+                exerciseName: planned.exercise?.name ?? planned.exerciseID,
                 order: planned.order,
                 repsMin: planned.repsMin,
                 repsMax: planned.repsMax,
@@ -72,7 +75,7 @@ struct WorkoutSessionService {
         let sameWeight = Set(sets.map(\.weight)).count == 1
         if sameWeight, let weight = sets.first?.weight {
             let reps = sets.map { String($0.reps) }.joined(separator: ", ")
-            return weight > 0 ? "\(weight.kgText) kg × \(reps)" : "\(reps) tekrar"
+            return weight > 0 ? "\(weight.kgText) kg × \(reps)" : "× \(reps)"
         }
         return sets.map { "\($0.weight.kgText)×\($0.reps)" }.joined(separator: " · ")
     }

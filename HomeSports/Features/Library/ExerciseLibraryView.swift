@@ -17,7 +17,12 @@ struct ExerciseLibraryView: View {
     private var filtered: [Exercise] {
         let base = onlyMyEquipment ? ExerciseCatalog.available(for: availableEquipment) : ExerciseCatalog.all
         guard !searchText.isEmpty else { return base }
-        return base.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
+        // İki dilde de aranabilsin: kullanıcı "şınav" da yazsa "push-up" da yazsa bulur.
+        return base.filter {
+            $0.name.localizedCaseInsensitiveContains(searchText)
+                || $0.baseName.localizedCaseInsensitiveContains(searchText)
+                || $0.primaryMuscle.title.localizedCaseInsensitiveContains(searchText)
+        }
     }
 
     var body: some View {
@@ -25,7 +30,8 @@ struct ExerciseLibraryView: View {
 
         NavigationStack {
             List {
-                Toggle("Sadece ekipmanıma uygun olanlar", isOn: $onlyMyEquipment)
+                Toggle(L("Sadece ekipmanıma uygun olanlar", "Only what fits my equipment"), isOn: $onlyMyEquipment)
+                    .tint(Theme.accent)
 
                 ForEach(MuscleGroup.allCases) { muscle in
                     let items = exercises.filter { $0.primaryMuscle == muscle }
@@ -37,9 +43,7 @@ struct ExerciseLibraryView: View {
                                 } label: {
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(exercise.name)
-                                        Text(exercise.equipment.isEmpty
-                                             ? "Vücut ağırlığı"
-                                             : exercise.equipment.map(\.title).sorted().joined(separator: " · "))
+                                        Text(exercise.equipment.summaryText(separator: " · "))
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
                                     }
@@ -49,13 +53,18 @@ struct ExerciseLibraryView: View {
                     }
                 }
             }
-            .searchable(text: $searchText, prompt: "Hareket ara")
+            .searchable(text: $searchText, prompt: L("Hareket veya kas ara", "Search exercise or muscle"))
             .overlay {
                 if exercises.isEmpty {
-                    ContentUnavailableView.search(text: searchText)
+                    ContentUnavailableView(
+                        L("Sonuç yok", "No results"),
+                        systemImage: "magnifyingglass",
+                        description: Text(L("Aramayı değiştir ya da ekipman filtresini kapat.",
+                                            "Change the search or turn off the equipment filter."))
+                    )
                 }
             }
-            .navigationTitle("Kütüphane")
+            .navigationTitle(L("Kütüphane", "Library"))
         }
     }
 }

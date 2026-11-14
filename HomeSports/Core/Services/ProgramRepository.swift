@@ -19,7 +19,10 @@ enum ProgramRepository {
         context.insert(program)
 
         for (dayIndex, dayBlueprint) in blueprint.days.enumerated() {
-            let day = ProgramDay(title: dayBlueprint.title, focus: dayBlueprint.focus, order: dayIndex)
+            let day = ProgramDay(
+                title: dayBlueprint.title, focus: dayBlueprint.focus, order: dayIndex,
+                templateKey: dayBlueprint.kind.rawValue
+            )
             context.insert(day)
             day.program = program
 

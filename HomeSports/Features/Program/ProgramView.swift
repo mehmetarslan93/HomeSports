@@ -37,24 +37,25 @@ struct ProgramView: View {
                             Button {
                                 router.start(day: day, in: context)
                             } label: {
-                                Label("Bu günü başlat", systemImage: "play.fill")
-                                    .fontWeight(.semibold)
+                                Label(L("Bu günü başlat", "Start this day"), systemImage: "play.fill")
                             }
+                            .buttonStyle(SecondaryButtonStyle(minHeight: 46))
+                            .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
                         } header: {
-                            Text("Gün \(day.order + 1) · \(day.title)")
+                            Text("\(L("Gün", "Day")) \(day.order + 1) · \(day.displayTitle)")
                         } footer: {
-                            Text(day.focus)
+                            Text(day.displayFocus)
                         }
                     }
                 }
             }
-            .navigationTitle(programs.first?.name ?? "Program")
+            .navigationTitle(programs.first?.displayName ?? L("Program", "Program"))
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         showBuilder = true
                     } label: {
-                        Label("Yeni Program", systemImage: "slider.horizontal.3")
+                        Label(L("Yeni Program", "New Program"), systemImage: "slider.horizontal.3")
                     }
                 }
             }
@@ -62,6 +63,7 @@ struct ProgramView: View {
                 NavigationStack {
                     ProgramBuilderView(isOnboarding: false)
                 }
+                .environment(\.locale, L10n.locale)
             }
         }
     }

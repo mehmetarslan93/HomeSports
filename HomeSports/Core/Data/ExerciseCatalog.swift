@@ -14,8 +14,8 @@ enum ExerciseCatalog {
         secondary: [MuscleGroup] = [], equipment: Set<Equipment> = [], priority: Int,
         step: Double = 1, steps: [String], tips: [String]
     ) -> Exercise {
-        Exercise(id: id, name: name, pattern: pattern, primaryMuscle: primary, secondaryMuscles: secondary,
-                 equipment: equipment, priority: priority, weightStep: step, steps: steps, tips: tips)
+        Exercise(id: id, baseName: name, pattern: pattern, primaryMuscle: primary, secondaryMuscles: secondary,
+                 equipment: equipment, priority: priority, weightStep: step, baseSteps: steps, baseTips: tips)
     }
 
     static let all: [Exercise] = [
