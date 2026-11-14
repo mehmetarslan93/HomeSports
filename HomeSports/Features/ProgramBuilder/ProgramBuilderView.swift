@@ -39,6 +39,8 @@ struct ProgramBuilderView: View {
         .background(Theme.background)
         .navigationTitle(isOnboarding ? "" : L("Program Oluştur", "Build Program"))
         .navigationBarTitleDisplayMode(.inline)
+        // Başlıksız onboarding'de kaydırılan içerik saat/pil satırının altından görünmesin.
+        .toolbarBackground(.visible, for: .navigationBar)
         .toolbar {
             if !isOnboarding {
                 ToolbarItem(placement: .cancellationAction) {
